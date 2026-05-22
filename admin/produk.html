@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tambah Produk - Hanan Jaya</title>
+
+<!-- BOOTSTRAP -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- ICON -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<style>
+
+/* BODY */
+body{
+  background-image: linear-gradient(
+    to bottom,
+    #0e0e0e 0%,
+    #1f1f1f 20%,
+    #303030 40%,
+    #6d1d4b 70%,
+    #b58891 100%
+  );
+
+  min-height:100vh;
+  color:white;
+  font-family:'Product Sans', sans-serif;
+
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size:cover;
+}
+
+/* =========================
+   FORM CONTAINER
+========================= */
+.form-container{
+  padding:80px 20px 40px;
+}
+
+/* =========================
+   FORM CARD
+========================= */
+.form-box{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:22px;
+  backdrop-filter:blur(12px);
+
+  padding:35px;
+
+  box-shadow:0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* =========================
+   INPUT
+========================= */
+.form-control,
+.form-select{
+  background:rgba(255,255,255,0.1);
+  border:none;
+  color:white;
+  padding:12px;
+  border-radius:10px;
+  font-size:15px;
+}
+
+.form-control:focus,
+.form-select:focus{
+  background:rgba(255,255,255,0.15);
+  color:white;
+  box-shadow:none;
+  border:1px solid rgba(255,255,255,0.2);
+}
+
+/* =========================
+   PLACEHOLDER
+========================= */
+.form-control::placeholder{
+  color:#d9d9d9;
+}
+
+/* =========================
+   OPTION
+========================= */
+option{
+  color:black;
+}
+
+/* =========================
+   TEXTAREA
+========================= */
+textarea{
+  resize:none;
+}
+
+/* =========================
+   LABEL
+========================= */
+.form-label{
+  margin-bottom:8px;
+  color:#f1f1f1;
+  font-size:15px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+.btn-tambah{
+  background:#25D366;
+  border:none;
+  padding:11px 28px;
+  border-radius:10px;
+  color:white;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.btn-tambah:hover{
+  background:#1ebe5d;
+  transform:translateY(-2px);
+}
+
+/* =========================
+   BUTTON BACK
+========================= */
+.btn-back{
+  background:rgba(255,255,255,0.1);
+  border:none;
+  padding:11px 28px;
+  border-radius:10px;
+  color:white;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.btn-back:hover{
+  background:rgba(255,255,255,0.2);
+  color:white;
+}
+
+/* =========================
+   ICON BOX
+========================= */
+.icon-box{
+  width:75px;
+  height:75px;
+
+  background:rgba(255,255,255,0.08);
+
+  border-radius:20px;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  font-size:32px;
+
+  margin:auto;
+  margin-bottom:20px;
+
+  color:#25D366;
+}
+
+/* =========================
+   TITLE
+========================= */
+.page-title{
+  font-weight:bold;
+  margin-bottom:8px;
+  font-size:34px;
+  text-align:center;
+}
+
+.page-subtitle{
+  color:#dddddd;
+  margin-bottom:28px;
+  font-size:15px;
+  text-align:center;
+  line-height:1.6;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+  background:rgba(0,0,0,0.5);
+  text-align:center;
+  padding:15px;
+  margin-top:40px;
+  color:#dddddd;
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+@media (max-width:992px){
+
+  .form-box{
+    padding:30px;
+  }
+
+  .page-title{
+    font-size:28px;
+  }
+
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+@media (max-width:768px){
+
+  body{
+    background-attachment:scroll;
+  }
+
+  .form-container{
+    padding:70px 15px 30px;
+  }
+
+  .form-box{
+    padding:25px 18px;
+    border-radius:18px;
+  }
+
+  .icon-box{
+    width:65px;
+    height:65px;
+    font-size:28px;
+  }
+
+  .page-title{
+    font-size:24px;
+  }
+
+  .page-subtitle{
+    font-size:13px;
+    margin-bottom:22px;
+  }
+
+  .form-label{
+    font-size:14px;
+  }
+
+  .form-control,
+  .form-select{
+    padding:10px;
+    font-size:14px;
+  }
+
+  textarea{
+    min-height:120px;
+  }
+
+  .btn-tambah,
+  .btn-back{
+    width:100%;
+    padding:10px;
+    font-size:14px;
+  }
+
+  .btn-back{
+    margin-bottom:10px;
+  }
+
+  footer{
+    font-size:0.85rem;
+    padding:12px;
+  }
+
+}
+
+/* =========================
+   RESPONSIVE SMALL MOBILE
+========================= */
+@media (max-width:480px){
+
+  .form-box{
+    padding:20px 15px;
+  }
+
+  .icon-box{
+    width:58px;
+    height:58px;
+    font-size:24px;
+  }
+
+  .page-title{
+    font-size:20px;
+  }
+
+  .page-subtitle{
+    font-size:12px;
+  }
+
+  .form-label{
+    font-size:13px;
+  }
+
+  .form-control,
+  .form-select{
+    font-size:13px;
+  }
+
+  .btn-tambah,
+  .btn-back{
+    font-size:13px;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- FORM -->
+<div class="container py-4">
+
+<div class="row justify-content-center align-items-center">
+
+<div class="col-lg-6 col-md-8">
+
+<div class="form-box">
+
+<!-- ICON -->
+<div class="icon-box">
+<i class="fa-solid fa-box-open"></i>
+</div>
+
+<!-- TITLE -->
+<h1 class="text-center page-title">
+Tambah Produk
+</h1>
+
+<p class="text-center page-subtitle">
+Tambahkan produk baru ke dalam katalog toko bangunan
+</p>
+
+<form action="admin.html">
+
+<!-- NAMA -->
+<div class="mb-3">
+
+<label class="form-label">
+Nama Produk
+</label>
+
+<input
+type="text"
+class="form-control"
+placeholder="Masukkan nama produk"
+required
+>
+
+</div>
+
+<!-- KATEGORI -->
+<div class="mb-3">
+
+<label class="form-label">
+<i class="fa-solid fa-list"></i>
+Pilih Kategori Produk
+</label>
+
+<select class="form-select" required>
+
+<option selected disabled>
+Pilih kategori produk
+</option>
+
+<option>Besi</option>
+<option>Semen</option>
+<option>Peralatan</option>
+<option>Pipa</option>
+<option>Atap</option>
+<option>Material</option>
+<option>Kayu</option>
+
+</select>
+
+</div>
+
+<!-- HARGA -->
+<div class="mb-3">
+
+<label class="form-label">
+Harga Produk
+</label>
+
+<input
+type="number"
+class="form-control"
+placeholder="Masukkan harga produk"
+required
+>
+
+</div>
+
+<!-- JUMLAH PRODUK -->
+<div class="mb-3">
+
+<label class="form-label">
+Jumlah Produk
+</label>
+
+<input
+type="number"
+class="form-control"
+placeholder="Masukkan jumlah produk"
+required
+>
+
+</div>
+
+<!-- GAMBAR -->
+<div class="mb-3">
+
+<label class="form-label">
+Upload Gambar Produk
+</label>
+
+<input
+type="file"
+class="form-control"
+>
+
+</div>
+
+<!-- DETAIL -->
+<div class="mb-3">
+
+<label class="form-label">
+Detail Produk
+</label>
+
+<textarea
+class="form-control"
+rows="3"
+placeholder="Masukkan detail produk"
+></textarea>
+
+</div>
+
+<!-- BUTTON -->
+<div class="d-flex justify-content-center gap-3 mt-4">
+
+<a
+href="admin.html"
+class="btn btn-back"
+>
+
+<i class="fa-solid fa-arrow-left"></i>
+Kembali
+
+</a>
+
+<button
+type="submit"
+class="btn btn-tambah"
+>
+
+<i class="fa-solid fa-plus"></i>
+Tambah Produk
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+© 2025 Hanan Jaya
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

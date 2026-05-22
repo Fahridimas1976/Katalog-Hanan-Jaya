@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Tentang - Hanan Jaya</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* BODY */
+body{
+  background-image: linear-gradient(
+    to bottom,
+    #1f1f1f 0%,
+    #2a2a2a 15%,
+    #3a2f38 30%,
+    #5a3950 50%,
+    #7a5066 70%,
+    #9b7487 85%,
+    #b58891 100%
+  );
+
+  min-height:100vh;
+  color:white;
+  font-family:'Product Sans', sans-serif;
+
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* NAVBAR */
+.navbar{
+  background:rgba(0,0,0,0.45)!important;
+  backdrop-filter:blur(10px);
+}
+
+/* CAROUSEL */
+/* =========================
+   CAROUSEL
+========================= */
+.carousel{
+  margin-top:70px;
+}
+
+.carousel-img{
+  width:100%;
+  height:500px;
+  object-fit:cover;
+  filter:brightness(0.45);
+}
+
+.carousel-caption{
+  bottom:35%;
+  padding:0 15px;
+}
+
+.carousel-caption h1{
+  font-size:3rem;
+  font-weight:bold;
+}
+
+.carousel-caption p{
+  font-size:1.2rem;
+}
+
+/* =========================
+   CONTENT
+========================= */
+.box-img,
+.konten{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:15px;
+  backdrop-filter:blur(10px);
+  padding:20px;
+  height:100%;
+}
+
+.box-img img{
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+/* =========================
+   IFRAME
+========================= */
+iframe{
+  width:100%;
+  border-radius:10px;
+}
+
+/* =========================
+   BUTTON WA
+========================= */
+.btn-wa{
+  background:#25D366;
+  color:white;
+  border:none;
+  transition:0.3s;
+}
+
+.btn-wa:hover{
+  background:#1ebe5d;
+  color:white;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+  background:rgba(0,0,0,0.5);
+  text-align:center;
+  padding:20px;
+  margin-top:50px;
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+@media (max-width:992px){
+
+  .carousel-img{
+    height:350px;
+  }
+
+  .carousel-caption{
+    bottom:20%;
+  }
+
+  .carousel-caption h1{
+    font-size:2rem;
+  }
+
+  .carousel-caption p{
+    font-size:1rem;
+  }
+
+  .box-img img{
+    height:250px;
+  }
+
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+@media (max-width:768px){
+
+  /* Carousel */
+  .carousel{
+    margin-top:60px;
+  }
+
+  .carousel-img{
+    height:220px;
+  }
+
+  .carousel-caption{
+    bottom:10%;
+  }
+
+  .carousel-caption h1{
+    font-size:1.4rem;
+  }
+
+  .carousel-caption p{
+    font-size:0.85rem;
+  }
+
+  /* Content */
+  .box-img,
+  .konten{
+    padding:15px;
+    margin-bottom:20px;
+  }
+
+  .box-img img{
+    height:220px;
+  }
+
+  /* Text */
+  .konten h2,
+  .konten h3{
+    font-size:1.4rem;
+  }
+
+  .konten p{
+    font-size:0.95rem;
+    line-height:1.6;
+  }
+
+  /* Button */
+  .btn-wa{
+    width:100%;
+    padding:10px;
+    font-size:0.95rem;
+  }
+
+  /* Footer */
+  footer{
+    font-size:0.9rem;
+    padding:15px;
+  }
+
+}
+
+/* =========================
+   RESPONSIVE SMALL MOBILE
+========================= */
+@media (max-width:480px){
+
+  .carousel-img{
+    height:180px;
+  }
+
+  .carousel-caption h1{
+    font-size:1rem;
+  }
+
+  .carousel-caption p{
+    display:none;
+  }
+
+  .box-img img{
+    height:180px;
+  }
+
+  .konten h2,
+  .konten h3{
+    font-size:1.1rem;
+  }
+
+  .konten p{
+    font-size:0.85rem;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="index.html">
+Hanan Jaya
+</a>
+
+<button
+class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#navbarNav"
+>
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div
+class="collapse navbar-collapse"
+id="navbarNav"
+>
+
+<ul class="navbar-nav me-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="index.html">
+Beranda
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link active" href="tentang.html">
+Tentang
+</a>
+</li>
+
+</ul>
+
+</div>
+</div>
+</nav>
+
+<!-- CAROUSEL -->
+<div
+id="carouselExampleFade"
+class="carousel slide carousel-fade"
+data-bs-ride="carousel"
+>
+
+<div class="carousel-inner">
+
+<!-- SLIDE 1 -->
+<div class="carousel-item active">
+
+<img
+src="assets/Slide 1.jpg"
+class="d-block w-100 carousel-img"
+alt=""
+>
+
+<div class="carousel-caption">
+<h1>Toko Besi Hanan Jaya</h1>
+<p>Murah Dan Terpercaya Pastinya</p>
+</div>
+
+</div>
+
+<!-- SLIDE 2 -->
+<div class="carousel-item">
+
+<img
+src="assets/Slide 2.jpg"
+class="d-block w-100 carousel-img"
+alt=""
+>
+
+<div class="carousel-caption">
+<h1>Belanja Praktis</h1>
+<p>TB Hanan Jaya Solusinya</p>
+</div>
+
+</div>
+
+<!-- SLIDE 3 -->
+<div class="carousel-item">
+
+<img
+src="assets/slide 3.jpg"
+class="d-block w-100 carousel-img"
+alt=""
+>
+
+<div class="carousel-caption">
+<h1>Material Lengkap</h1>
+<p>Kualitas Terbaik Harga Bersahabat</p>
+</div>
+
+</div>
+
+</div>
+
+<button
+class="carousel-control-prev"
+type="button"
+data-bs-target="#carouselExampleFade"
+data-bs-slide="prev"
+>
+
+<span class="carousel-control-prev-icon"></span>
+
+</button>
+
+<button
+class="carousel-control-next"
+type="button"
+data-bs-target="#carouselExampleFade"
+data-bs-slide="next"
+>
+
+<span class="carousel-control-next-icon"></span>
+
+</button>
+
+</div>
+
+<!-- CONTENT -->
+<div class="container py-5">
+
+<div class="row g-4">
+
+<!-- KIRI -->
+<div class="col-md-6">
+
+<div class="box-img">
+
+<img src="assets/Slide 1.jpg">
+
+<h4 class="mt-3">
+TB Hanan Jaya
+</h4>
+
+<p>
+Toko bahan bangunan terpercaya di Sleman
+</p>
+
+</div>
+
+</div>
+
+<!-- KANAN -->
+<div class="col-md-6">
+
+<div class="konten">
+
+<!-- MAP -->
+<iframe
+src="https://www.google.com/maps?q=TB+Hanan+Jaya&hl=id&z=17&output=embed"
+width="100%"
+height="250"
+style="border:0;"
+allowfullscreen=""
+loading="lazy">
+</iframe>
+
+<!-- DESKRIPSI -->
+<p class="mt-4">
+
+Toko Besi Hanan Jaya menyediakan berbagai kebutuhan bahan bangunan seperti besi, pipa, semen, pasir, dan material lainnya dengan kualitas terbaik dan harga terjangkau.
+
+</p>
+
+<!-- ALAMAT -->
+<h5 class="mt-4">
+Alamat
+</h5>
+
+<p>
+
+Jl. Wonosari, Wedomartani,
+Ngemplak, Sleman,
+Daerah Istimewa Yogyakarta
+
+</p>
+
+<!-- BUTTON WA -->
+<a
+href="https://wa.me/6285842728105"
+target="_blank"
+class="btn btn-wa"
+>
+
+Hubungi via WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+© 2025 Hanan Jaya
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

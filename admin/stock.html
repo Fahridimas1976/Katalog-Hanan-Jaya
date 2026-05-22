@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stock Barang - Hanan Jaya</title>
+
+<!-- BOOTSTRAP -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- PRODUCT SANS -->
+<link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<style>
+
+body{
+  min-height:100vh;
+
+  background: linear-gradient(
+    180deg,
+    #0e0e0e 0%,
+    #303030 30%,
+    #6d1d4b 70%,
+    #b58891 100%
+  );
+
+  font-family:'Product Sans', sans-serif;
+
+  color:white;
+
+  background-attachment: fixed;
+  background-repeat:no-repeat;
+  background-size:cover;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar{
+  background-color: rgba(0,0,0,0.45);
+  backdrop-filter: blur(10px);
+}
+
+/* =========================
+   PAGE CONTAINER
+========================= */
+.page-container{
+  padding:80px 20px 40px;
+}
+
+/* =========================
+   TABLE CARD
+========================= */
+.table-card{
+  background: rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(12px);
+
+  border-radius: 25px;
+
+  padding: 35px;
+
+  border:1px solid rgba(255,255,255,0.1);
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* =========================
+   TABLE
+========================= */
+.table{
+  color:white;
+  --bs-table-bg: transparent !important;
+  margin-bottom:0;
+}
+
+.table td,
+.table th{
+  color:white !important;
+  background: transparent !important;
+  vertical-align:middle;
+}
+
+.table thead{
+  background-color: rgba(255,255,255,0.08);
+}
+
+.table tbody tr{
+  transition:0.3s;
+}
+
+.table tbody tr:hover{
+  background:rgba(255,255,255,0.05);
+}
+
+/* =========================
+   BUTTON
+========================= */
+.btn-custom{
+  background-color: #2ED573;
+  border:none;
+  color:white;
+  font-weight:bold;
+  border-radius:12px;
+  padding:10px 18px;
+  transition:0.3s;
+}
+
+.btn-custom:hover{
+  background-color:#26c766;
+  color:white;
+}
+
+.btn-back{
+  background:rgba(255,255,255,0.1);
+  border:none;
+  color:white;
+  font-weight:bold;
+  border-radius:12px;
+  padding:10px 18px;
+  transition:0.3s;
+}
+
+.btn-back:hover{
+  background:rgba(255,255,255,0.2);
+  color:white;
+}
+
+/* =========================
+   TITLE
+========================= */
+.page-title{
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.page-subtitle{
+  color:#dddddd;
+  margin-bottom:25px;
+}
+
+/* =========================
+   BADGE
+========================= */
+.badge{
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:0.8rem;
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+@media (max-width:992px){
+
+  .table-card{
+    padding:28px;
+  }
+
+  .page-title{
+    font-size:28px;
+  }
+
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+@media (max-width:768px){
+
+  body{
+    background-attachment:scroll;
+  }
+
+  .page-container{
+    padding:70px 15px 30px;
+  }
+
+  .table-card{
+    padding:20px 15px;
+    border-radius:18px;
+  }
+
+  .page-title{
+    font-size:24px;
+  }
+
+  .page-subtitle{
+    font-size:14px;
+    margin-bottom:20px;
+  }
+
+  /* Table Responsive */
+  .table{
+    font-size:13px;
+    min-width:700px;
+  }
+
+  .table-responsive{
+    overflow-x:auto;
+    border-radius:15px;
+  }
+
+  .table td,
+  .table th{
+    padding:10px;
+    white-space:nowrap;
+  }
+
+  /* Buttons */
+  .btn-custom,
+  .btn-back{
+    padding:8px 14px;
+    font-size:13px;
+  }
+
+  .badge{
+    font-size:11px;
+    padding:6px 10px;
+  }
+
+}
+
+/* =========================
+   RESPONSIVE SMALL MOBILE
+========================= */
+@media (max-width:480px){
+
+  .table-card{
+    padding:15px 12px;
+  }
+
+  .page-title{
+    font-size:20px;
+  }
+
+  .page-subtitle{
+    font-size:12px;
+  }
+
+  .btn-custom,
+  .btn-back{
+    width:100%;
+    margin-bottom:8px;
+  }
+
+  .table{
+    font-size:12px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark px-4">
+
+<a class="navbar-brand fw-bold" href="#">
+<i class="fa-solid fa-building"></i>
+Hanan Jaya
+</a>
+
+</div>
+
+</nav>
+
+<!-- CONTENT -->
+<div class="container py-5">
+
+<div class="table-card">
+
+<!-- HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+
+<div>
+
+<h2 class="page-title">
+<i class="fa-solid fa-boxes-stacked"></i>
+Data Stock Barang
+</h2>
+
+<p class="page-subtitle">
+Daftar stock barang toko bangunan Hanan Jaya
+</p>
+
+</div>
+
+<div class="d-flex gap-2">
+
+<a href="produk.html" class="btn btn-custom">
+<i class="fa-solid fa-plus"></i>
+Tambah Produk
+</a>
+
+<a href="admin.html" class="btn btn-back">
+<i class="fa-solid fa-house"></i>
+Dashboard
+</a>
+
+</div>
+
+</div>
+
+<!-- TABLE -->
+<div class="table-responsive">
+
+<table class="table table-hover align-middle">
+
+<thead>
+
+<tr>
+<th>No</th>
+<th>Nama Barang</th>
+<th>Kategori</th>
+<th>Harga</th>
+<th>Jumlah</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>1</td>
+<td>Besi 8mm</td>
+<td>Besi</td>
+<td>Rp120.000</td>
+<td>25</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Besi 10mm</td>
+<td>Besi</td>
+<td>Rp130.000</td>
+<td>18</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Hollow</td>
+<td>Besi</td>
+<td>Rp95.000</td>
+<td>12</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Wiremesh</td>
+<td>Besi</td>
+<td>Rp500.000</td>
+<td>6</td>
+<td><span class="badge bg-warning text-dark">Hampir Habis</span></td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Semen 3 Roda</td>
+<td>Semen</td>
+<td>Rp52.000</td>
+<td>40</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Semen Rajawali</td>
+<td>Semen</td>
+<td>Rp48.000</td>
+<td>32</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>Paku 5</td>
+<td>Peralatan</td>
+<td>Rp15.000/Kg</td>
+<td>60</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Paku Payung</td>
+<td>Peralatan</td>
+<td>Rp15.000/Kg</td>
+<td>45</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>Pipa Rucika</td>
+<td>Pipa</td>
+<td>Rp45.000</td>
+<td>10</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>Canal</td>
+<td>Besi</td>
+<td>Rp80.000</td>
+<td>8</td>
+<td><span class="badge bg-warning text-dark">Hampir Habis</span></td>
+</tr>
+
+<tr>
+<td>11</td>
+<td>Pipa Pipaku</td>
+<td>Pipa</td>
+<td>Rp50.000</td>
+<td>20</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>12</td>
+<td>Galvalum</td>
+<td>Atap</td>
+<td>Rp70.000</td>
+<td>9</td>
+<td><span class="badge bg-warning text-dark">Hampir Habis</span></td>
+</tr>
+
+<tr>
+<td>13</td>
+<td>Pasir</td>
+<td>Material</td>
+<td>Rp140.000</td>
+<td>14</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>14</td>
+<td>Splite</td>
+<td>Material</td>
+<td>Rp160.000</td>
+<td>7</td>
+<td><span class="badge bg-warning text-dark">Hampir Habis</span></td>
+</tr>
+
+<tr>
+<td>15</td>
+<td>Galvalum Pasir</td>
+<td>Atap</td>
+<td>Rp80.000</td>
+<td>11</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>16</td>
+<td>Bata Ringan</td>
+<td>Material</td>
+<td>Rp700.000</td>
+<td>5</td>
+<td><span class="badge bg-warning text-dark">Hampir Habis</span></td>
+</tr>
+
+<tr>
+<td>17</td>
+<td>Triplek 6mm</td>
+<td>Kayu</td>
+<td>Rp85.000</td>
+<td>13</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>18</td>
+<td>Triplek 9mm</td>
+<td>Kayu</td>
+<td>Rp110.000</td>
+<td>9</td>
+<td><span class="badge bg-warning text-dark">Hampir Habis</span></td>
+</tr>
+
+<tr>
+<td>19</td>
+<td>Kayu Glugu</td>
+<td>Kayu</td>
+<td>Rp75.000</td>
+<td>22</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>20</td>
+<td>Papan Kayu</td>
+<td>Kayu</td>
+<td>Rp65.000</td>
+<td>16</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>21</td>
+<td>Kayu Kaso</td>
+<td>Kayu</td>
+<td>Rp10.000/Biji</td>
+<td>100</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>22</td>
+<td>Talang Seng</td>
+<td>Atap</td>
+<td>Rp21.000/M</td>
+<td>30</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>23</td>
+<td>Talang PVC</td>
+<td>Pipa</td>
+<td>Rp65.000</td>
+<td>12</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>24</td>
+<td>Asbes 3 Meter</td>
+<td>Atap</td>
+<td>Rp45.000</td>
+<td>4</td>
+<td><span class="badge bg-danger">Hampir Habis</span></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
