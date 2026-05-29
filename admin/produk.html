@@ -2,7 +2,10 @@
 <html lang="id">
 <head>
 
-<link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,24 +23,52 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
 
 /* BODY */
 body{
-  background-image: linear-gradient(
-    to bottom,
-    #0e0e0e 0%,
-    #1f1f1f 20%,
-    #303030 40%,
-    #6d1d4b 70%,
-    #b58891 100%
-  );
-
+  background:#f5f5f5;
   min-height:100vh;
-  color:white;
-  font-family:'Product Sans', sans-serif;
-
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+  color:#1f1f1f;
+  font-family:'Inter', sans-serif;
+  margin:0;
+  padding:0;
+  line-height:1.6;
+}
+/* =========================
+   TOPBAR
+========================= */
+.topbar{
+  background:
+    linear-gradient(rgba(90,0,0,0.78), rgba(90,0,0,0.78)),
+    url('../assets/header bg.png');
   background-size:cover;
+  background-position:center;
+  padding:18px 0;
 }
 
+.topbar-content{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.admin-logo{
+  height:52px;
+  object-fit:contain;
+}
+
+.back-btn{
+  border:2px solid rgba(255,255,255,0.45);
+  color:white;
+  padding:10px 18px;
+  border-radius:14px;
+  font-weight:600;
+  font-family:'Poppins', sans-serif;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.back-btn:hover{
+  background:rgba(255,255,255,0.12);
+  color:white;
+}
 /* =========================
    FORM CONTAINER
 ========================= */
@@ -49,14 +80,11 @@ body{
    FORM CARD
 ========================= */
 .form-box{
-  background:rgba(255,255,255,0.08);
-  border:1px solid rgba(255,255,255,0.15);
+  background:white;
+  border:none;
   border-radius:22px;
-  backdrop-filter:blur(12px);
-
-  padding:35px;
-
-  box-shadow:0 10px 30px rgba(0,0,0,0.35);
+  padding:40px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
 }
 
 /* =========================
@@ -64,27 +92,26 @@ body{
 ========================= */
 .form-control,
 .form-select{
-  background:rgba(255,255,255,0.1);
-  border:none;
-  color:white;
-  padding:12px;
-  border-radius:10px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(139,30,45,0.12);
+  color:#1f1f1f;
+  padding:13px 14px;
+  border-radius:14px;
   font-size:15px;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,0.03);
+  transition:0.3s;
 }
 
 .form-control:focus,
 .form-select:focus{
-  background:rgba(255,255,255,0.15);
-  color:white;
-  box-shadow:none;
-  border:1px solid rgba(255,255,255,0.2);
+  background:white;
+  color:#1f1f1f;
+  border-color:#8B1E2D;
+  box-shadow:0 0 0 4px rgba(139,30,45,0.08);
 }
 
-/* =========================
-   PLACEHOLDER
-========================= */
 .form-control::placeholder{
-  color:#d9d9d9;
+  color:#9a9a9a;
 }
 
 /* =========================
@@ -106,96 +133,103 @@ textarea{
 ========================= */
 .form-label{
   margin-bottom:8px;
-  color:#f1f1f1;
-  font-size:15px;
+  color:#2a2a2a;
+  font-size:14px;
+  font-weight:600;
+  font-family:'Poppins', sans-serif;
 }
 
 /* =========================
    BUTTON
 ========================= */
 .btn-tambah{
-  background:#25D366;
+  background:linear-gradient(135deg,#8B1E2D,#65111D);
   border:none;
-  padding:11px 28px;
-  border-radius:10px;
+  padding:12px 28px;
+  border-radius:12px;
   color:white;
-  font-weight:bold;
-  transition:0.3s;
+  font-weight:600;
+  font-family:'Poppins', sans-serif;
+  box-shadow:0 4px 14px rgba(139,30,45,0.25);
 }
 
 .btn-tambah:hover{
-  background:#1ebe5d;
   transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(139,30,45,0.35);
 }
 
 /* =========================
    BUTTON BACK
 ========================= */
 .btn-back{
-  background:rgba(255,255,255,0.1);
+  background:#f3f3f3;
   border:none;
-  padding:11px 28px;
-  border-radius:10px;
-  color:white;
-  font-weight:bold;
-  transition:0.3s;
+  padding:12px 28px;
+  border-radius:12px;
+  color:#333;
+  font-weight:600;
+  font-family:'Poppins', sans-serif;
 }
 
 .btn-back:hover{
-  background:rgba(255,255,255,0.2);
-  color:white;
+  background:#e8e8e8;
+  color:#111;
 }
 
 /* =========================
    ICON BOX
 ========================= */
 .icon-box{
-  width:75px;
-  height:75px;
-
-  background:rgba(255,255,255,0.08);
-
-  border-radius:20px;
-
+  width:70px;
+  height:70px;
+  background:rgba(139,30,45,0.08);
+  border-radius:18px;
   display:flex;
   justify-content:center;
   align-items:center;
-
-  font-size:32px;
-
+  font-size:28px;
   margin:auto;
   margin-bottom:20px;
-
-  color:#25D366;
+  color:#8B1E2D;
 }
 
 /* =========================
    TITLE
 ========================= */
 .page-title{
-  font-weight:bold;
+  font-family:'Poppins', sans-serif;
+  font-weight:700;
   margin-bottom:8px;
   font-size:34px;
   text-align:center;
+  color:#1f1f1f;
 }
 
 .page-subtitle{
-  color:#dddddd;
-  margin-bottom:28px;
+  color:#666;
+  margin-bottom:30px;
   font-size:15px;
   text-align:center;
-  line-height:1.6;
 }
 
 /* =========================
    FOOTER
 ========================= */
 footer{
-  background:rgba(0,0,0,0.5);
+  background:
+    linear-gradient(
+      rgba(38, 10, 14, 0.95),
+      rgba(72, 15, 24, 0.95)
+    ),
+    url('../assets/header bg.png');
+
+  background-size:cover;
+  background-position:center;
+  color:white;
   text-align:center;
-  padding:15px;
-  margin-top:40px;
-  color:#dddddd;
+  padding:24px;
+  margin-top:60px;
+  font-family:'Poppins', sans-serif;
 }
 
 /* =========================
@@ -320,10 +354,55 @@ footer{
 </style>
 
 </head>
+
+
+<script>
+(function (m, a, z, e) {
+  var s, t, u, v;
+  try {
+    t = m.sessionStorage.getItem('maze-us');
+  } catch (err) {}
+
+  if (!t) {
+    t = new Date().getTime();
+    try {
+      m.sessionStorage.setItem('maze-us', t);
+    } catch (err) {}
+  }
+
+  u = document.currentScript || (function () {
+    var w = document.getElementsByTagName('script');
+    return w[w.length - 1];
+  })();
+  v = u && u.nonce;
+
+  s = a.createElement('script');
+  s.src = z + '?apiKey=' + e;
+  s.async = true;
+  if (v) s.setAttribute('nonce', v);
+  a.getElementsByTagName('head')[0].appendChild(s);
+  m.mazeUniversalSnippetApiKey = e;
+})(window, document, 'https://snippet.maze.co/maze-universal-loader.js', '80c0675a-c699-44b8-ad1d-8acc244f37fe');
+</script>
 <body>
+  <header class="topbar">
+  <div class="container topbar-content">
+
+    <img
+      src="../assets/logo hanan jaya.png"
+      alt="Hanan Jaya"
+      class="admin-logo"
+    >
+
+    <a href="admin.html" class="back-btn">
+      <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </a>
+
+  </div>
+</header>
 
 <!-- FORM -->
-<div class="container py-4">
+<div class="container form-container">
 
 <div class="row justify-content-center align-items-center">
 
@@ -438,20 +517,23 @@ class="form-control"
 <!-- DETAIL -->
 <div class="mb-3">
 
-<label class="form-label">
-Detail Produk
-</label>
-
-<textarea
-class="form-control"
-rows="3"
-placeholder="Masukkan detail produk"
-></textarea>
+<div class="mb-3">
+  <label class="form-label">Satuan</label>
+  <select class="form-select">
+    <option selected disabled>Pilih satuan</option>
+    <option>Batang</option>
+    <option>Kg</option>
+    <option>Sak</option>
+    <option>Lembar</option>
+    <option>Meter</option>
+    <option>Biji</option>
+  </select>
+</div>
 
 </div>
 
 <!-- BUTTON -->
-<div class="d-flex justify-content-center gap-3 mt-4">
+<div class="d-flex justify-content-center gap-3 mt-3">
 
 <a
 href="admin.html"
@@ -469,7 +551,7 @@ class="btn btn-tambah"
 >
 
 <i class="fa-solid fa-plus"></i>
-Tambah Produk
+Simpan Produk
 
 </button>
 
@@ -487,7 +569,8 @@ Tambah Produk
 
 <!-- FOOTER -->
 <footer>
-© 2025 Hanan Jaya
+  <div>TB Hanan Jaya • Sleman, Yogyakarta</div>
+  <small>© 2025 Hanan Jaya. Semua Hak Dilindungi.</small>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>

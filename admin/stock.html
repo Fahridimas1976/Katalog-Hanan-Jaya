@@ -1,274 +1,208 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Stock Barang - Hanan Jaya</title>
 
-<!-- BOOTSTRAP -->
+<!-- Bootstrap -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<!-- PRODUCT SANS -->
-<link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet">
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
-<!-- FONT AWESOME -->
+<!-- Icon -->
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 
 <style>
 
 body{
-  min-height:100vh;
-
-  background: linear-gradient(
-    180deg,
-    #0e0e0e 0%,
-    #303030 30%,
-    #6d1d4b 70%,
-    #b58891 100%
-  );
-
-  font-family:'Product Sans', sans-serif;
-
-  color:white;
-
-  background-attachment: fixed;
-  background-repeat:no-repeat;
-  background-size:cover;
+  background:#f5f5f5;
+  font-family:'Inter',sans-serif;
+  margin:0;
 }
 
 /* =========================
    NAVBAR
 ========================= */
-.navbar{
-  background-color: rgba(0,0,0,0.45);
-  backdrop-filter: blur(10px);
+
+.navbar-custom{
+  background:
+  linear-gradient(rgba(70,0,0,0.72),rgba(70,0,0,0.72)),
+  url('../assets/header bg.png');
+
+  background-size:cover;
+  background-position:center;
+
+  padding:18px 0;
+}
+
+.logo{
+  height:60px;
 }
 
 /* =========================
-   PAGE CONTAINER
+   CARD
 ========================= */
-.page-container{
-  padding:80px 20px 40px;
-}
 
-/* =========================
-   TABLE CARD
-========================= */
 .table-card{
-  background: rgba(255,255,255,0.08);
-
-  backdrop-filter: blur(12px);
-
-  border-radius: 25px;
-
-  padding: 35px;
-
-  border:1px solid rgba(255,255,255,0.1);
-
-  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-}
-
-/* =========================
-   TABLE
-========================= */
-.table{
-  color:white;
-  --bs-table-bg: transparent !important;
-  margin-bottom:0;
-}
-
-.table td,
-.table th{
-  color:white !important;
-  background: transparent !important;
-  vertical-align:middle;
-}
-
-.table thead{
-  background-color: rgba(255,255,255,0.08);
-}
-
-.table tbody tr{
-  transition:0.3s;
-}
-
-.table tbody tr:hover{
-  background:rgba(255,255,255,0.05);
+  background:white;
+  border-radius:24px;
+  padding:30px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
 }
 
 /* =========================
    BUTTON
 ========================= */
+
 .btn-custom{
-  background-color: #2ED573;
-  border:none;
+  background:#8b0000;
   color:white;
-  font-weight:bold;
-  border-radius:12px;
+  border:none;
   padding:10px 18px;
-  transition:0.3s;
+  border-radius:12px;
+  font-weight:600;
 }
 
 .btn-custom:hover{
-  background-color:#26c766;
+  background:#6d0000;
   color:white;
 }
 
 .btn-back{
-  background:rgba(255,255,255,0.1);
+  background:#ececec;
+  color:#333;
   border:none;
-  color:white;
-  font-weight:bold;
-  border-radius:12px;
   padding:10px 18px;
-  transition:0.3s;
+  border-radius:12px;
+  font-weight:600;
 }
 
-.btn-back:hover{
-  background:rgba(255,255,255,0.2);
+.btn-edit{
+  background:#8b0000;
+  color:white;
+  padding:8px 14px;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+}
+
+.btn-edit:hover{
+  background:#6d0000;
   color:white;
 }
 
 /* =========================
-   TITLE
+   TABLE
 ========================= */
-.page-title{
-  font-weight:bold;
-  margin-bottom:8px;
+
+.table th{
+  background:#faf7f8;
+  color:#65111D;
+  font-family:'Poppins',sans-serif;
+  white-space:nowrap;
 }
 
-.page-subtitle{
-  color:#dddddd;
-  margin-bottom:25px;
-}
-
-/* =========================
-   BADGE
-========================= */
-.badge{
-  padding:8px 12px;
-  border-radius:8px;
-  font-size:0.8rem;
+.table td{
+  white-space:nowrap;
+  vertical-align:middle;
 }
 
 /* =========================
-   RESPONSIVE TABLET
+   STATUS
 ========================= */
-@media (max-width:992px){
 
-  .table-card{
-    padding:28px;
-  }
+.badge-available{
+  background:#198754;
+}
 
-  .page-title{
-    font-size:28px;
-  }
+.badge-low{
+  background:#ffc107;
+  color:black;
+}
 
+.badge-empty{
+  background:#dc3545;
 }
 
 /* =========================
-   RESPONSIVE MOBILE
+   FOOTER
 ========================= */
+
+footer{
+  background:
+  linear-gradient(rgba(38,10,14,0.95),rgba(72,15,24,0.95)),
+  url('../assets/header bg.png');
+
+  background-size:cover;
+  background-position:center;
+
+  color:white;
+  text-align:center;
+  padding:24px;
+  margin-top:60px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
 @media (max-width:768px){
-
-  body{
-    background-attachment:scroll;
-  }
-
-  .page-container{
-    padding:70px 15px 30px;
-  }
-
-  .table-card{
-    padding:20px 15px;
-    border-radius:18px;
-  }
-
-  .page-title{
-    font-size:24px;
-  }
-
-  .page-subtitle{
-    font-size:14px;
-    margin-bottom:20px;
-  }
-
-  /* Table Responsive */
-  .table{
-    font-size:13px;
-    min-width:700px;
-  }
 
   .table-responsive{
     overflow-x:auto;
-    border-radius:15px;
-  }
-
-  .table td,
-  .table th{
-    padding:10px;
-    white-space:nowrap;
-  }
-
-  /* Buttons */
-  .btn-custom,
-  .btn-back{
-    padding:8px 14px;
-    font-size:13px;
-  }
-
-  .badge{
-    font-size:11px;
-    padding:6px 10px;
-  }
-
-}
-
-/* =========================
-   RESPONSIVE SMALL MOBILE
-========================= */
-@media (max-width:480px){
-
-  .table-card{
-    padding:15px 12px;
-  }
-
-  .page-title{
-    font-size:20px;
-  }
-
-  .page-subtitle{
-    font-size:12px;
-  }
-
-  .btn-custom,
-  .btn-back{
-    width:100%;
-    margin-bottom:8px;
   }
 
   .table{
-    font-size:12px;
+    min-width:1400px;
   }
 
 }
 
 </style>
-
 </head>
+<script>
+(function (m, a, z, e) {
+  var s, t, u, v;
+  try {
+    t = m.sessionStorage.getItem('maze-us');
+  } catch (err) {}
 
+  if (!t) {
+    t = new Date().getTime();
+    try {
+      m.sessionStorage.setItem('maze-us', t);
+    } catch (err) {}
+  }
+
+  u = document.currentScript || (function () {
+    var w = document.getElementsByTagName('script');
+    return w[w.length - 1];
+  })();
+  v = u && u.nonce;
+
+  s = a.createElement('script');
+  s.src = z + '?apiKey=' + e;
+  s.async = true;
+  if (v) s.setAttribute('nonce', v);
+  a.getElementsByTagName('head')[0].appendChild(s);
+  m.mazeUniversalSnippetApiKey = e;
+})(window, document, 'https://snippet.maze.co/maze-universal-loader.js', '80c0675a-c699-44b8-ad1d-8acc244f37fe');
+</script>
 <body>
 
 <!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark px-4">
+<nav class="navbar-custom">
 
-<a class="navbar-brand fw-bold" href="#">
-<i class="fa-solid fa-building"></i>
-Hanan Jaya
-</a>
+<div class="container">
+
+<img
+src="../assets/logo hanan jaya.png"
+class="logo">
 
 </div>
 
@@ -280,16 +214,16 @@ Hanan Jaya
 <div class="table-card">
 
 <!-- HEADER -->
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 
 <div>
 
-<h2 class="page-title">
+<h2 style="font-family:'Poppins';font-weight:700;">
 <i class="fa-solid fa-boxes-stacked"></i>
 Data Stock Barang
 </h2>
 
-<p class="page-subtitle">
+<p style="color:#666;">
 Daftar stock barang toko bangunan Hanan Jaya
 </p>
 
@@ -319,12 +253,16 @@ Dashboard
 <thead>
 
 <tr>
+
 <th>No</th>
 <th>Nama Barang</th>
 <th>Kategori</th>
 <th>Harga</th>
 <th>Jumlah</th>
+<th>Distributor</th>
 <th>Status</th>
+<th>Aksi</th>
+
 </tr>
 
 </thead>
@@ -335,36 +273,52 @@ Dashboard
 <td>1</td>
 <td>Besi 8mm</td>
 <td>Besi</td>
-<td>Rp120.000</td>
+<td>Rp72.000</td>
 <td>25</td>
-<td><span class="badge bg-success">Tersedia</span></td>
+<td>PT Baja Perkasa</td>
+<td><span class="badge badge-available">Tersedia</span></td>
+<td>
+<a href="editproduk.html?barang=Besi%208mm&distributor=PT%20Baja%20Perkasa&stok=25" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
 <td>2</td>
 <td>Besi 10mm</td>
 <td>Besi</td>
-<td>Rp130.000</td>
+<td>Rp89.000</td>
 <td>18</td>
-<td><span class="badge bg-success">Tersedia</span></td>
+<td>PT Baja Nusantara</td>
+<td><span class="badge badge-available">Tersedia</span></td>
+<td>
+<a href="editproduk.html?barang=Besi%2010mm&distributor=PT%20Baja%20Nusantara&stok=18" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
 <td>3</td>
-<td>Hollow</td>
+<td>Besi 12mm</td>
 <td>Besi</td>
-<td>Rp95.000</td>
-<td>12</td>
-<td><span class="badge bg-success">Tersedia</span></td>
+<td>Rp100.000</td>
+<td>10</td>
+<td>PT Baja Kuat</td>
+<td><span class="badge badge-low">Hampir Habis</span></td>
+<td>
+<a href="editproduk.html?barang=Besi%2012mm&distributor=PT%20Baja%20Kuat&stok=10" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
 <td>4</td>
-<td>Wiremesh</td>
+<td>Besi 14mm</td>
 <td>Besi</td>
-<td>Rp500.000</td>
-<td>6</td>
-<td><span class="badge bg-warning text-dark">Hampir Habis</span></td>
+<td>Rp140.000</td>
+<td>12</td>
+<td>PT Baja Sentosa</td>
+<td><span class="badge badge-available">Tersedia</span></td>
+<td>
+<a href="editproduk.html?barang=Besi%2014mm&distributor=PT%20Baja%20Sentosa&stok=12" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
@@ -373,178 +327,154 @@ Dashboard
 <td>Semen</td>
 <td>Rp52.000</td>
 <td>40</td>
-<td><span class="badge bg-success">Tersedia</span></td>
+<td>PT Semen Indonesia</td>
+<td><span class="badge badge-available">Tersedia</span></td>
+<td>
+<a href="editproduk.html?barang=Semen%203%20Roda&distributor=PT%20Semen%20Indonesia&stok=40" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
 <td>6</td>
 <td>Semen Rajawali</td>
 <td>Semen</td>
-<td>Rp48.000</td>
-<td>32</td>
-<td><span class="badge bg-success">Tersedia</span></td>
+<td>Rp46.000</td>
+<td>30</td>
+<td>PT Rajawali Beton</td>
+<td><span class="badge badge-available">Tersedia</span></td>
+<td>
+<a href="editproduk.html?barang=Semen%20Rajawali&distributor=PT%20Rajawali%20Beton&stok=30" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
 <td>7</td>
-<td>Paku 5</td>
-<td>Peralatan</td>
-<td>Rp15.000/Kg</td>
-<td>60</td>
-<td><span class="badge bg-success">Tersedia</span></td>
+<td>Kayu Kaso</td>
+<td>Kayu</td>
+<td>Rp10.000/Biji</td>
+<td>50</td>
+<td>CV Kayu Makmur</td>
+<td><span class="badge badge-available">Tersedia</span></td>
+<td>
+<a href="editproduk.html?barang=Kayu%20Kaso&distributor=CV%20Kayu%20Makmur&stok=50" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
 <td>8</td>
-<td>Paku Payung</td>
-<td>Peralatan</td>
-<td>Rp15.000/Kg</td>
-<td>45</td>
-<td><span class="badge bg-success">Tersedia</span></td>
+<td>Asbes</td>
+<td>Atap</td>
+<td>Rp80.000</td>
+<td>5</td>
+<td>PT Atap Jaya</td>
+<td><span class="badge badge-low">Hampir Habis</span></td>
+<td>
+<a href="editproduk.html?barang=Asbes&distributor=PT%20Atap%20Jaya&stok=5" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
 <td>9</td>
-<td>Pipa Rucika</td>
+<td>Pipa Rucika 1 inch</td>
 <td>Pipa</td>
-<td>Rp45.000</td>
-<td>10</td>
-<td><span class="badge bg-success">Tersedia</span></td>
+<td>Rp30.000</td>
+<td>30</td>
+<td>PT Rucika</td>
+<td><span class="badge badge-available">Tersedia</span></td>
+<td>
+<a href="editproduk.html?barang=Pipa%20Rucika%201%20inch&distributor=PT%20Rucika&stok=30" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
 <td>10</td>
-<td>Canal</td>
-<td>Besi</td>
-<td>Rp80.000</td>
-<td>8</td>
-<td><span class="badge bg-warning text-dark">Hampir Habis</span></td>
+<td>Pipa Rucika 2 inch</td>
+<td>Pipa</td>
+<td>Rp35.000</td>
+<td>20</td>
+<td>PT Rucika</td>
+<td><span class="badge badge-available">Tersedia</span></td>
+<td>
+<a href="editproduk.html?barang=Pipa%20Rucika%202%20inch&distributor=PT%20Rucika&stok=20" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
 <td>11</td>
-<td>Pipa Pipaku</td>
+<td>Pipa Rucika 3 inch</td>
 <td>Pipa</td>
 <td>Rp50.000</td>
-<td>20</td>
-<td><span class="badge bg-success">Tersedia</span></td>
+<td>15</td>
+<td>PT Rucika</td>
+<td><span class="badge badge-low">Hampir Habis</span></td>
+<td>
+<a href="editproduk.html?barang=Pipa%20Rucika%203%20inch&distributor=PT%20Rucika&stok=15" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
 <td>12</td>
-<td>Galvalum</td>
-<td>Atap</td>
-<td>Rp70.000</td>
-<td>9</td>
-<td><span class="badge bg-warning text-dark">Hampir Habis</span></td>
+<td>Wiremesh</td>
+<td>Besi</td>
+<td>Rp300.000</td>
+<td>8</td>
+<td>PT Baja Konstruksi</td>
+<td><span class="badge badge-low">Hampir Habis</span></td>
+<td>
+<a href="editproduk.html?barang=Wiremesh&distributor=PT%20Baja%20Konstruksi&stok=8" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
 <td>13</td>
-<td>Pasir</td>
-<td>Material</td>
-<td>Rp140.000</td>
-<td>14</td>
-<td><span class="badge bg-success">Tersedia</span></td>
+<td>Hollow</td>
+<td>Besi</td>
+<td>Rp80.000</td>
+<td>15</td>
+<td>CV Hollow Jaya</td>
+<td><span class="badge badge-available">Tersedia</span></td>
+<td>
+<a href="editproduk.html?barang=Hollow&distributor=CV%20Hollow%20Jaya&stok=15" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
 <td>14</td>
-<td>Splite</td>
-<td>Material</td>
-<td>Rp160.000</td>
-<td>7</td>
-<td><span class="badge bg-warning text-dark">Hampir Habis</span></td>
+<td>Galvalum</td>
+<td>Atap</td>
+<td>Rp70.000</td>
+<td>0</td>
+<td>PT Galvalum Indo</td>
+<td><span class="badge badge-empty">Habis</span></td>
+<td>
+<a href="editproduk.html?barang=Galvalum&distributor=PT%20Galvalum%20Indo&stok=0" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
 <td>15</td>
-<td>Galvalum Pasir</td>
-<td>Atap</td>
-<td>Rp80.000</td>
-<td>11</td>
-<td><span class="badge bg-success">Tersedia</span></td>
+<td>Triplek 6ml</td>
+<td>Kayu</td>
+<td>Rp50.000</td>
+<td>25</td>
+<td>CV Triplek Abadi</td>
+<td><span class="badge badge-available">Tersedia</span></td>
+<td>
+<a href="editproduk.html?barang=Triplek%206ml&distributor=CV%20Triplek%20Abadi&stok=25" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 <tr>
 <td>16</td>
-<td>Bata Ringan</td>
-<td>Material</td>
-<td>Rp700.000</td>
-<td>5</td>
-<td><span class="badge bg-warning text-dark">Hampir Habis</span></td>
-</tr>
-
-<tr>
-<td>17</td>
-<td>Triplek 6mm</td>
+<td>Triplek 8ml</td>
 <td>Kayu</td>
-<td>Rp85.000</td>
-<td>13</td>
-<td><span class="badge bg-success">Tersedia</span></td>
-</tr>
-
-<tr>
+<td>Rp60.000</td>
 <td>18</td>
-<td>Triplek 9mm</td>
-<td>Kayu</td>
-<td>Rp110.000</td>
-<td>9</td>
-<td><span class="badge bg-warning text-dark">Hampir Habis</span></td>
-</tr>
-
-<tr>
-<td>19</td>
-<td>Kayu Glugu</td>
-<td>Kayu</td>
-<td>Rp75.000</td>
-<td>22</td>
-<td><span class="badge bg-success">Tersedia</span></td>
-</tr>
-
-<tr>
-<td>20</td>
-<td>Papan Kayu</td>
-<td>Kayu</td>
-<td>Rp65.000</td>
-<td>16</td>
-<td><span class="badge bg-success">Tersedia</span></td>
-</tr>
-
-<tr>
-<td>21</td>
-<td>Kayu Kaso</td>
-<td>Kayu</td>
-<td>Rp10.000/Biji</td>
-<td>100</td>
-<td><span class="badge bg-success">Tersedia</span></td>
-</tr>
-
-<tr>
-<td>22</td>
-<td>Talang Seng</td>
-<td>Atap</td>
-<td>Rp21.000/M</td>
-<td>30</td>
-<td><span class="badge bg-success">Tersedia</span></td>
-</tr>
-
-<tr>
-<td>23</td>
-<td>Talang PVC</td>
-<td>Pipa</td>
-<td>Rp65.000</td>
-<td>12</td>
-<td><span class="badge bg-success">Tersedia</span></td>
-</tr>
-
-<tr>
-<td>24</td>
-<td>Asbes 3 Meter</td>
-<td>Atap</td>
-<td>Rp45.000</td>
-<td>4</td>
-<td><span class="badge bg-danger">Hampir Habis</span></td>
+<td>CV Triplek Abadi</td>
+<td><span class="badge badge-available">Tersedia</span></td>
+<td>
+<a href="editproduk.html?barang=Triplek%208ml&distributor=CV%20Triplek%20Abadi&stok=18" class="btn-edit">Edit</a>
+</td>
 </tr>
 
 </tbody>
@@ -557,7 +487,18 @@ Dashboard
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- FOOTER -->
+<footer>
+
+<div>
+TB Hanan Jaya • Sleman, Yogyakarta
+</div>
+
+<small>
+© 2025 Hanan Jaya. Semua Hak Dilindungi.
+</small>
+
+</footer>
 
 </body>
 </html>

@@ -2,7 +2,9 @@
 <html lang="id">
 <head>
 
-<link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,78 +12,148 @@
 <title>Toko Besi Hanan Jaya</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
 <style>
 
-/* BODY */
-body{
-  background-image: linear-gradient(
-    to bottom,
-    #1f1f1f 0%,
-    #2a2a2a 15%,
-    #3a2f38 30%,
-    #5a3950 50%,
-    #7a5066 70%,
-    #9b7487 85%,
-    #b58891 100%
-  );
 
+/* =========================
+   BODY
+========================= */
+body{
+  background:#f5f5f5;
   min-height:100vh;
-  color:white;
-  font-family:'Product Sans', sans-serif;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+  color:#1f1f1f;
+  font-family:'Inter', sans-serif;
+  margin:0;
+  padding:0;
+  line-height:1.6;
 }
 
-/* NAVBAR */
+/* TYPOGRAPHY */
+h1,h2,h3,h4,h5,h6,
+.navbar-brand,
+.nav-link,
+.btn-cart,
+.kategori-btn,
+.modal-title{
+  font-family:'Poppins', sans-serif;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+/* =========================
+   NAVBAR
+========================= */
 .navbar{
-  background:rgba(0,0,0,0.45)!important;
-  backdrop-filter:blur(10px);
+  background:
+    linear-gradient(
+  rgba(38, 10, 14, 0.78),
+  rgba(38, 10, 14, 0.78)
+),
+    url('assets/header bg.png');
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+padding:16px 0;
+  box-shadow:0 4px 18px rgba(0,0,0,0.22);
+
+  backdrop-filter:blur(2px);
+}
+
+/* LOGO */
+.navbar-brand{
+  display:flex;
+  align-items:center;
+  text-decoration:none;
+  padding:0;
+  margin-right:28px;
+  flex-shrink:0;
+}
+
+.navbar-brand img{
+  height:62px;
+  width:auto;
+  object-fit:contain;
+  display:block;
+
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,0.28));
+}
+
+/* MENU */
+.nav-link{
+  color:rgba(255,255,255,0.88)!important;
+  transition:0.3s;
+  font-size:0.95rem;
+  font-weight:600;
+  padding:0 14px!important;
 }
 
 /* SEARCH */
 .search-box{
-  background:rgba(255,255,255,0.08)!important;
-  border:1px solid rgba(255,255,255,0.15)!important;
+  background:rgba(255,255,255,0.12)!important;
+  border:1px solid rgba(255,255,255,0.2)!important;
   color:white!important;
-  backdrop-filter:blur(10px);
+  backdrop-filter:blur(5px);
+
+  width:280px;
+  max-width:280px;
+  margin-left:auto;
+  border-radius:12px;
 }
 
 .search-box::placeholder{
-  color:#d9d9d9;
+  color:rgba(255,255,255,0.7);
 }
 
 .search-box:focus{
-  background:rgba(255,255,255,0.12)!important;
+  background:rgba(255,255,255,0.18)!important;
   color:white!important;
   box-shadow:none!important;
-  border:1px solid rgba(255,255,255,0.2)!important;
+  border:1px solid rgba(255,255,255,0.3)!important;
 }
 
 /* =========================
    CAROUSEL
 ========================= */
 .carousel{
-  margin-top:70px;
+  margin-top:0;
+}
+
+.carousel-item{
+  transition:transform 0.8s ease-in-out;
 }
 
 .carousel-img{
   width:100%;
   height:500px;
   object-fit:cover;
+  object-position:center;
 }
 
 .carousel-caption{
-  bottom:30%;
+  bottom:28%;
 }
 
 .carousel-caption h1{
-  font-size:3rem;
-  font-weight:bold;
+  font-family:'Poppins', sans-serif;
+  font-size:3.3rem;
+  font-weight:700;
+  text-shadow:0 6px 18px rgba(0,0,0,0.55);
+}
+.carousel-caption p{
+  font-size:0.9rem;
+  display:block;
 }
 
-.carousel-caption p{
-  font-size:1.2rem;
+.kategori-box{
+  justify-content:flex-start;
+  overflow-x:auto;
+  flex-wrap:nowrap;
+  padding-bottom:10px;
 }
 
 /* =========================
@@ -96,14 +168,22 @@ body{
 }
 
 .kategori-btn{
-  background:rgba(255,255,255,0.08)!important;
-  border:1px solid rgba(255,255,255,0.15)!important;
-  color:white!important;
-  backdrop-filter:blur(10px);
+  background:white!important;
+  border:1px solid #e5e5e5!important;
+  color:#1f1f1f!important;
   border-radius:30px;
   padding:10px 22px;
   transition:0.3s;
   white-space:nowrap;
+  box-shadow:0 2px 6px rgba(0,0,0,0.05);
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.kategori-btn i{
+  font-size:1rem;
 }
 
 .kategori-btn:hover{
@@ -111,64 +191,78 @@ body{
 }
 
 .kategori-btn.active{
-  background:white!important;
-  color:#1f1f1f!important;
+  background:linear-gradient(135deg,#8B1E2D,#6D1422)!important;
+  color:white!important;
 }
 
 /* =========================
    CARD
 ========================= */
 .card{
-  background:rgba(255,255,255,0.08)!important;
-  color:white!important;
-  border:1px solid rgba(255,255,255,0.15);
-  border-radius:15px;
+  background:white!important;
+  color:#1f1f1f!important;
+  border:none;
+  border-radius:16px;
   overflow:hidden;
-  backdrop-filter:blur(10px);
-  transition:0.3s;
+  transition:0.35s ease;
   cursor:pointer;
   height:100%;
+  box-shadow:0 8px 24px rgba(0,0,0,0.08);
 }
 
 .card:hover{
-  transform:translateY(-5px);
+  transform:translateY(-8px);
+  box-shadow:0 14px 32px rgba(0,0,0,0.14);
 }
 
 .card img{
   width:100%;
-  height:180px;
+  height:190px;
   object-fit:cover;
 }
 
 .card-body{
   text-align:center;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
+  padding:18px 14px;
 }
 
-.card-title{
-  font-size:1.1rem;
+.card h6{
+  font-family:'Poppins', sans-serif;
   font-weight:600;
-}
-
-.card-text{
   font-size:0.95rem;
+  margin-bottom:6px;
+  min-height:42px;
 }
 
+.card p{
+  font-family:'Inter', sans-serif;
+  font-size:0.95rem;
+  font-weight:600;
+  color:#444;
+  margin-bottom:14px;
+}
+
+/* =========================
+   BUTTON KERANJANG
+========================= */
 .btn-cart{
-  background:#25D366;
+  background:linear-gradient(135deg,#8B1E2D,#65111D);
   border:none;
   color:white;
   width:100%;
-  border-radius:10px;
+  border-radius:12px;
   padding:10px;
   margin-top:10px;
   transition:0.3s;
+  font-weight:600;
+  font-size:0.85rem;
+  letter-spacing:0.2px;
+  box-shadow:0 4px 14px rgba(139,30,45,0.28);
 }
 
 .btn-cart:hover{
-  opacity:0.9;
+  transform:translateY(-2px);
+ box-shadow:0 8px 20px rgba(139,30,45,0.4);
 }
 
 /* =========================
@@ -178,156 +272,285 @@ body{
   position:fixed;
   bottom:25px;
   right:25px;
-  background:#25D366;
+  width:72px;
+  height:72px;
+  border:none;
+  border-radius:50%;
+background:linear-gradient(135deg,#8B1E2D,#65111D);
   color:white;
-  padding:14px 18px;
-  border-radius:50px;
   z-index:999;
-  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  box-shadow:0 8px 20px rgba(0,0,0,0.25);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:1.8rem;
+}
+
+.cart-floating i{
+  color:white;
+}
+
+#cartCount{
+  position:absolute;
+  top:-5px;
+  right:-2px;
+  background:#00c853;
+  color:white;
+  min-width:26px;
+  height:26px;
+  border-radius:50%;
+  font-size:0.8rem;
+  font-weight:700;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border:2px solid white;
+  box-shadow:0 3px 10px rgba(0,0,0,0.2);
 }
 
 /* =========================
-   MODAL
+   MODAL DETAIL PRODUK
 ========================= */
-.modal-content{
-  background:rgba(0,0,0,0.9);
-  color:white;
+
+
+#produkModal .modal-dialog{
+  max-width:560px;
+}
+
+#produkModal .modal-content{
+  border:none;
   border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 16px 40px rgba(0,0,0,0.16);
+  background:white;
+}
+
+#produkModal .modal-header{
+  padding:18px 22px;
+  border-bottom:1px solid #eee;
+}
+
+#namaProduk{
+  font-family:'Poppins', sans-serif;
+  font-size:1.6rem;
+  font-weight:700;
+  color:#1f1f1f;
+}
+
+#produkModal .modal-body{
+  padding:22px;
+  text-align:center;
+  background:#fafafa;
+}
+
+#gambarProduk{
+  width:100%;
+  max-width:280px;
+  height:280px;
+  object-fit:cover;
+  border-radius:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.10);
+  margin-bottom:18px;
+}
+
+#hargaProduk{
+  font-family:'Poppins', sans-serif;
+  font-size:1.1rem;
+  font-weight:700;
+  color:#8B1E2D;
+  margin-bottom:4px;
+}
+
+#stokProduk{
+  font-size:0.95rem;
+  font-weight:600;
+  color:#666;
+  margin-bottom:18px;
+}
+
+.btn-detail-wa{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  justify-content:center;
+  background:linear-gradient(135deg,#8B1E2D,#65111D);
+  color:white;
+  text-decoration:none;
+  padding:12px 22px;
+  border-radius:12px;
+  font-family:'Poppins', sans-serif;
+  font-weight:600;
+  font-size:0.95rem;
+  box-shadow:0 6px 16px rgba(139,30,45,0.25);
+  transition:0.3s;
+}
+
+.btn-detail-wa:hover{
+  color:white;
+  transform:translateY(-2px);
+  box-shadow:0 12px 24px rgba(139,30,45,0.38);
+}
+
+.qty-box{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:10px;
+}
+
+.qty-btn{
+  width:34px;
+  height:34px;
+  border:none;
+  border-radius:8px;
+  background:#7A1827;
+  color:white;
+  font-weight:bold;
+}
+
+.qty-number{
+  min-width:30px;
+  text-align:center;
+  font-weight:600;
+}
+
+.remove-btn{
+  border:none;
+  background:#5C0F1C;
+  color:white;
+  border-radius:8px;
+  padding:6px 10px;
+  margin-left:auto;
+}
+
+.cart-item{
+  background:#f8f8f8;
+  border-radius:14px;
+  padding:14px;
+  margin-bottom:15px;
 }
 
 .btn-close{
-  filter:invert(1);
+  filter:none;
 }
 
 /* =========================
    FOOTER
 ========================= */
 footer{
-  background:rgba(0,0,0,0.5);
+  background:
+    linear-gradient(
+      rgba(38, 10, 14, 0.95),
+      rgba(72, 15, 24, 0.95)
+    ),
+    url('assets/header bg.png');
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  color:rgba(255,255,255,0.92);
   text-align:center;
-  padding:20px;
-  margin-top:50px;
+  padding:24px 20px;
+  margin-top:60px;
+
+  font-family:'Poppins', sans-serif;
+  font-size:0.95rem;
+  font-weight:500;
+  letter-spacing:0.3px;
+
+  box-shadow:0 -4px 18px rgba(0,0,0,0.15);
+  border-top:1px solid rgba(255,255,255,0.08);
+  
+}
+footer small{
+  display:block;
+  margin-top:6px;
+  opacity:0.8;
+  font-family:'Inter', sans-serif;
 }
 
-/* =========================
-   RESPONSIVE TABLET
-========================= */
-@media (max-width:992px){
-
-  .carousel-img{
-    height:350px;
-  }
-
-  .carousel-caption{
-    bottom:20%;
-  }
-
-  .carousel-caption h1{
-    font-size:2rem;
-  }
-
-  .carousel-caption p{
-    font-size:1rem;
-  }
-
-}
 
 /* =========================
    RESPONSIVE MOBILE
 ========================= */
 @media (max-width:768px){
 
-  /* Carousel */
-  .carousel{
-    margin-top:60px;
+  .navbar{
+    padding:12px 0;
   }
 
+.search-box{
+  width:100%!important;
+  max-width:none;
+  margin:12px 0 0 0;
+}
+
   .carousel-img{
-    height:220px;
+    height:320px;
   }
 
   .carousel-caption{
-    bottom:10%;
+    bottom:16%;
   }
 
   .carousel-caption h1{
-    font-size:1.3rem;
+    font-size:1.5rem;
   }
 
   .carousel-caption p{
-    font-size:0.8rem;
-  }
+    font-size:0.9rem;
+    display:block;
 
-  /* Kategori */
   .kategori-box{
     justify-content:flex-start;
     overflow-x:auto;
     flex-wrap:nowrap;
     padding-bottom:10px;
   }
+  .navbar-collapse{
+  padding:12px 0 8px;
+}
+
+.navbar-nav{
+  margin-bottom:10px;
+}
+
+.nav-link{
+  padding:6px 0 !important;
+}
 
   .kategori-box::-webkit-scrollbar{
     display:none;
   }
-
-  .kategori-btn{
-    padding:8px 18px;
-    font-size:0.9rem;
-  }
-
-  /* Card */
-  .card{
-    margin-bottom:20px;
-  }
-
-  .card img{
-    height:160px;
-  }
-
-  .card-title{
-    font-size:1rem;
-  }
-
-  .card-text{
-    font-size:0.85rem;
-  }
-
-  .btn-cart{
-    font-size:0.9rem;
-    padding:8px;
-  }
-
-  /* Floating cart */
-  .cart-floating{
-    bottom:15px;
-    right:15px;
-    padding:10px 14px;
-    font-size:0.9rem;
-  }
-
-  /* Footer */
-  footer{
-    font-size:0.9rem;
-    padding:15px;
-  }
-
+}
 }
 
 /* =========================
    RESPONSIVE SMALL MOBILE
 ========================= */
-@media (max-width:480px){
+
+  @media (max-width:480px){
 
   .carousel-img{
-    height:180px;
+    height:280px;
+  }
+
+  .carousel-caption{
+    bottom:14%;
   }
 
   .carousel-caption h1{
-    font-size:1rem;
+    font-size:1.2rem;
   }
 
   .carousel-caption p{
-    display:none;
+    font-size:0.75rem;
+    display:block;
   }
 
   .kategori-btn{
@@ -338,12 +561,38 @@ footer{
   .card img{
     height:140px;
   }
-
 }
-
 </style>
 </head>
 
+<script>
+(function (m, a, z, e) {
+  var s, t, u, v;
+  try {
+    t = m.sessionStorage.getItem('maze-us');
+  } catch (err) {}
+
+  if (!t) {
+    t = new Date().getTime();
+    try {
+      m.sessionStorage.setItem('maze-us', t);
+    } catch (err) {}
+  }
+
+  u = document.currentScript || (function () {
+    var w = document.getElementsByTagName('script');
+    return w[w.length - 1];
+  })();
+  v = u && u.nonce;
+
+  s = a.createElement('script');
+  s.src = z + '?apiKey=' + e;
+  s.async = true;
+  if (v) s.setAttribute('nonce', v);
+  a.getElementsByTagName('head')[0].appendChild(s);
+  m.mazeUniversalSnippetApiKey = e;
+})(window, document, 'https://snippet.maze.co/maze-universal-loader.js', '80c0675a-c699-44b8-ad1d-8acc244f37fe');
+</script>
 <body>
 
 <!-- NAVBAR -->
@@ -351,8 +600,8 @@ footer{
 
 <div class="container">
 
-<a class="navbar-brand fw-bold" href="index.html">
-Hanan Jaya
+<a class="navbar-brand" href="index.html">
+  <img src="assets/logo hanan jaya.png" alt="TB Hanan Jaya">
 </a>
 
 <button
@@ -389,7 +638,7 @@ Tentang
 
 <input
 id="searchInput"
-class="form-control w-25 search-box"
+class="form-control search-box"
 placeholder="Cari produk..."
 >
 
@@ -399,9 +648,12 @@ placeholder="Cari produk..."
 
 <!-- CAROUSEL -->
 <div
-id="carouselExampleFade"
-class="carousel slide carousel-fade"
+id="carouselExample"
+class="carousel slide"
 data-bs-ride="carousel"
+data-bs-interval="4000"
+data-bs-pause="false"
+data-bs-wrap="true"
 >
 
 <div class="carousel-inner">
@@ -459,7 +711,7 @@ alt=""
 <button
 class="carousel-control-prev"
 type="button"
-data-bs-target="#carouselExampleFade"
+data-bs-target="#carouselExample"
 data-bs-slide="prev"
 >
 
@@ -470,7 +722,7 @@ data-bs-slide="prev"
 <button
 class="carousel-control-next"
 type="button"
-data-bs-target="#carouselExampleFade"
+data-bs-target="#carouselExample"
 data-bs-slide="next"
 >
 
@@ -490,55 +742,59 @@ data-bs-slide="next"
 class="btn kategori-btn active"
 onclick="setActive(this); filterKategori('all')"
 >
-Semua
+<i class="bi bi-grid-fill"></i> Semua
 </button>
 
 <button
 class="btn kategori-btn"
 onclick="setActive(this); filterKategori('besi')"
 >
-Besi
+<i class="bi bi-hammer"></i> Besi
 </button>
 
 <button
 class="btn kategori-btn"
 onclick="setActive(this); filterKategori('semen')"
 >
-Semen
+<i class="bi bi-box-seam"></i> Semen
 </button>
 
 <button
 class="btn kategori-btn"
 onclick="setActive(this); filterKategori('kayu')"
 >
-Kayu
+<i class="bi bi-tree-fill"></i> Kayu
 </button>
 
 <button
 class="btn kategori-btn"
 onclick="setActive(this); filterKategori('atap')"
 >
-Atap
+<i class="bi bi-house-fill"></i> Atap
 </button>
 
 <button
 class="btn kategori-btn"
 onclick="setActive(this); filterKategori('pipa')"
 >
-Pipa
+<i class="bi bi-wrench-adjustable"></i> Pipa
 </button>
-
 </div>
 
 </div>
 
 <!-- PRODUK -->
-<div class="container py-5">
+ <div id="noResult" class="text-center py-5 d-none">
+  <i class="bi bi-search fs-1 text-muted"></i>
+  <h5 class="mt-3">Produk tidak ditemukan</h5>
+  <p class="text-muted">Coba kata kunci lain ya.</p>
+</div>
+<div class="container py-3 py-md-5">
 
 <div class="row g-4">
 
 <!-- BESI -->
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Besi 6mm','Rp 79.000','10','assets/besi.jpg')">
 
@@ -559,7 +815,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Besi 6mm','Rp 79.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Besi 8mm','Rp 89.000','5','assets/besi.jpg')">
 
@@ -580,7 +836,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Besi 8mm','Rp 89.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Besi 10mm','Rp 100.000','8','assets/besi.jpg')">
 
@@ -602,7 +858,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Besi 10mm','Rp 100.000')">
 </div>
 
 <!-- SEMEN -->
-<div class="col-md-3 produk-card" data-kategori="semen">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="semen">
 <div class="card"
 onclick="showDetail('Semen 3 Roda','Rp 52.000','12','assets/3 Roda.jpg')">
 
@@ -623,7 +879,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Semen 3 Roda','Rp 52.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="semen">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="semen">
 <div class="card"
 onclick="showDetail('Semen Rajawali','Rp 46.000','6','assets/Rajawali.jpg')">
 
@@ -645,7 +901,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Semen Rajawali','Rp 46.000')"
 </div>
 
 <!-- KAYU -->
-<div class="col-md-3 produk-card" data-kategori="kayu">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="kayu">
 <div class="card"
 onclick="showDetail('Kayu Kaso','Rp 10.000/Biji','4','assets/kayu Kaso.jpg')">
 
@@ -667,7 +923,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Kayu Kaso','Rp 10.000/Biji')"
 </div>
 
 <!-- ATAP -->
-<div class="col-md-3 produk-card" data-kategori="atap">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="atap">
 <div class="card"
 onclick="showDetail('Asbes','Rp 80.000','7','assets/Asbes.jpg')">
 
@@ -689,7 +945,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Asbes','Rp 80.000')">
 </div>
 
 <!-- PIPA -->
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Pipa Rucika 1 inch','Rp 30.000','9','assets/Rucika.jpg')">
 
@@ -710,7 +966,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Pipa Rucika 1 inch','Rp 30.00
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Besi 12mm','Rp 120.000','10','assets/besi.jpg')">
 
@@ -731,7 +987,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Besi 12.mm','Rp 120.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Besi 14mm','Rp 140.000','5','assets/besi.jpg')">
 
@@ -752,7 +1008,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Besi 14mm','Rp 140.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Wiremesh','Rp 300.000','8','assets/Wiremesh.jpg')">
 
@@ -774,7 +1030,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Wiremesh','Rp 300.000')">
 </div>
 
 <!-- SEMEN -->
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Holow','Rp 80.000','12','assets/Holow.jpg')">
 
@@ -795,7 +1051,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Holow','Rp 80.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="atap">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="atap">
 <div class="card"
 onclick="showDetail('Galvalum','Rp 70.000','6','assets/galvalum.png')">
 
@@ -817,7 +1073,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Galvalum','Rp 70.000')">
 </div>
 
 <!-- KAYU -->
-<div class="col-md-3 produk-card" data-kategori="kayu">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="kayu">
 <div class="card"
 onclick="showDetail('Kayu Glugu','Rp 30.000','4','assets/kayu Glugu.jpg')">
 
@@ -839,7 +1095,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Kayu Glugu','Rp 30.000')">
 </div>
 
 <!-- ATAP -->
-<div class="col-md-3 produk-card" data-kategori="atap">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="atap">
 <div class="card"
 onclick="showDetail('Galvalum Pasir','Rp 80.000','7','assets/galvalum pasir.jpg')">
 
@@ -861,7 +1117,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Galvalum Pasir','Rp 30.000')"
 </div>
 
 <!-- PIPA -->
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Pipa Rucika 2 inch','Rp 35.000','9','assets/rucika.jpg')">
 
@@ -881,7 +1137,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Pipa Rucika 2 inch','Rp 35.00
 </div>
 </div>
 </div>
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Pipa Rucika 3 inch','Rp 50.000','10','assets/rucika.jpg')">
 
@@ -902,7 +1158,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Pipa Rucika 3 inch','Rp 50.00
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Pipa Rucika 4 inch','Rp 105.000','5','assets/rucika.jpg')">
 
@@ -923,7 +1179,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Pipa Rucika 4 inch','Rp 105.0
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Pipa Pipaku 1 inch','Rp 30.000','8','assets/Pipaku.jpg')">
 
@@ -944,7 +1200,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Pipa Pipaku 1 inch','Rp 30.00
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Pipa Pipaku 2 inch','Rp 40.000','12','assets/pipaku.jpg')">
 
@@ -965,7 +1221,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Pipa Pipaku 2 inch','Rp 40.00
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="kayu">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="kayu">
 <div class="card"
 onclick="showDetail('Triplek 6ml','Rp 50.000','6','assets/Triplek.jpg')">
 
@@ -987,7 +1243,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Triplek 6ml','Rp 50.000')">
 </div>
 
 <!-- KAYU -->
-<div class="col-md-3 produk-card" data-kategori="kayu">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="kayu">
 <div class="card"
 onclick="showDetail('Triplek 8ml','Rp 60.000','4','assets/triplek.jpg')">
 
@@ -1009,7 +1265,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Triplek 8ml','Rp 60.000')">
 </div>
 
 <!-- ATAP -->
-<div class="col-md-3 produk-card" data-kategori="kayu">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="kayu">
 <div class="card"
 onclick="showDetail('Triplek 10ml','Rp 80.000','7','assets/triplek.jpg')">
 
@@ -1031,7 +1287,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Triplek 10ml','Rp 80.000')">
 </div>
 
 <!-- PIPA -->
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Pipa Pipaku 3 inch','Rp 50.000','9','assets/pipaku.jpg')">
 
@@ -1051,7 +1307,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Pipa Pipaku','Rp 50.000')">
 </div>
 </div>
 </div>
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Pipa Pipaku 4 inch','Rp 70.000','10','assets/Pipaku.jpg')">
 
@@ -1072,7 +1328,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Pipa Pipaku 4 inch','Rp 70.00
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Paku 3','Rp 14.000/Kg','--','assets/Paku.jpg')">
 
@@ -1093,7 +1349,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Paku 3','Rp 14.000/Kg')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Paku 4','Rp 14.000/Kg','8','assets/paku.jpg')">
 
@@ -1114,7 +1370,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Paku 4','Rp 14.000/Kg')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Paku 5','Rp 14.000','12','assets/paku.jpg')">
 
@@ -1135,7 +1391,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Paku 5','Rp 14.000/Kg')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Talang PVC','Rp 80.000','6','assets/talang pvc.jpg')">
 
@@ -1156,7 +1412,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Talang PVC','Rp 80.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Talang Seng','Rp 21.000/M','4','assets/talang seng.jpg')">
 
@@ -1178,7 +1434,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Talang Seng','Rp 21.000/M')">
 </div>
 
 <!-- ATAP -->
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Canal','Rp 130.000','7','assets/Canal.jpg')">
 
@@ -1200,7 +1456,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Canal','Rp 130.000')">
 </div>
 
 <!-- PIPA -->
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Paku Payung','Rp 16.000/Kg','9','assets/paku Payung.jpg')">
 
@@ -1220,7 +1476,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Paku Payung','Rp 16.000/Kg')"
 </div>
 </div>
 </div>
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Begel','Rp 20.000/Kg','10','assets/Begel.jpg')">
 
@@ -1241,7 +1497,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Begel','Rp 20.000/Kg')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="atap">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="atap">
 <div class="card"
 onclick="showDetail('Seng','Rp 70.000','5','assets/seng.jpg')">
 
@@ -1262,7 +1518,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Seng','Rp 70.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Knie 1 inch','Rp 5.000','8','assets/Knie.jpg')">
 
@@ -1283,7 +1539,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Knie 1 inch','Rp 5.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Knie 2 inch','Rp 6.000','12','assets/knie.jpg')">
 
@@ -1304,7 +1560,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Knie 2 inch','Rp 6.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('knie 3 inch','Rp 10.000','6','assets/knie 3 inch.jpg')">
 
@@ -1325,7 +1581,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Knie 3 inch','Rp 10.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Knie 4 inch','Rp 15.000','4','assets/knie 3 inch.jpg')">
 
@@ -1347,7 +1603,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Knie 4 inch','Rp 15.000')">
 </div>
 
 <!-- ATAP -->
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Kran 1 inch','Rp 20.000','7','assets/kran.jpg')">
 
@@ -1368,7 +1624,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Kran 1 inch','Rp 20.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Kran 1/2 inch','Rp 20.000','9','assets/kran.jpg')">
 
@@ -1388,7 +1644,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Kran 1/2 inch','Rp 20.000')">
 </div>
 </div>
 </div>
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Bendrat','Rp 20.000/Kg','10','assets/Bendrat.jpg')">
 
@@ -1409,7 +1665,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Bendrat','Rp 20.000/Kg')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Kawat','Rp 15.000','5','assets/Kawat.jpg')">
 
@@ -1430,7 +1686,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Kawat','Rp 15.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Bondex','Rp 300.000','8','assets/Bondex.jpg')">
 
@@ -1451,7 +1707,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Bondex','Rp 300.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Tee 1 inch','Rp 5.000','12','assets/Tee.jpg')">
 
@@ -1472,7 +1728,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Tee 1 inch','Rp 5.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Tee 2','Rp 8.000','6','assets/Tee.jpg')">
 
@@ -1494,7 +1750,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Tee 2 inch','Rp 8.000')">
 </div>
 
 <!-- KAYU -->
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Tee 3 inch','Rp 10.000','4','assets/Tee.jpg')">
 
@@ -1516,7 +1772,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Tee 3 inch','Rp 10.000')">
 </div>
 
 <!-- ATAP -->
-<div class="col-md-3 produk-card" data-kategori="pipa">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="pipa">
 <div class="card"
 onclick="showDetail('Tee 4 inch','Rp 20.000','7','assets/Tee.jpg')">
 
@@ -1537,7 +1793,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Tee 4 inch','Rp 20.000')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="atap">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="atap">
 <div class="card"
 onclick="showDetail('Gypsum','Rp 90.000','9','assets/Gypsum.jpg')">
 
@@ -1557,7 +1813,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Gypsum','Rp 90.000')">
 </div>
 </div>
 </div>
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Paku Gypsum','Rp 500/Biji','10','assets/paku Gypsum.jpg')">
 
@@ -1578,7 +1834,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Paku Gypsum','Rp 500/Biji')">
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Paku Beton 1 cm','Rp 250/Biji','5','assets/paku Beton.jpg')">
 
@@ -1599,7 +1855,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Paku Beton 1 cm','Rp 250/Biji
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Paku Beton 2 cm','Rp 250/Biji','8','assets/paku beton.jpg')">
 
@@ -1620,7 +1876,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Paku Beton 2 cm','Rp 250/Biji
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Paku beton 3 cm','Rp 500/Biji','12','assets/paku beton.jpg')">
 
@@ -1641,7 +1897,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Paku Beton 3 cm','Rp 500/Biji
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Paku Beton 4 cm','Rp 500/Biji','6','assets/paku beton.jpg')">
 
@@ -1662,7 +1918,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Paku Beton 4 cm','Rp 500/Biji
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Paku Beton 5 cm','Rp 1.000/Biji','4','assets/paku beton.jpg')">
 
@@ -1684,7 +1940,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Paku Beton 5 cm','Rp 1.000/Bi
 </div>
 
 <!-- ATAP -->
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Paku Beton 6 cm','Rp 1500/Biji','7','assets/paku beton.jpg')">
 
@@ -1705,7 +1961,7 @@ onclick="event.stopPropagation(); tambahKeranjang('Paku beton 6 cm','Rp 1.500')"
 </div>
 </div>
 
-<div class="col-md-3 produk-card" data-kategori="besi">
+<div class="col-6 col-md-4 col-lg-3 produk-card" data-kategori="besi">
 <div class="card"
 onclick="showDetail('Paku beton 7 cm','Rp 2.000/Biji','9','assets/paku beton.jpg')">
 
@@ -1729,15 +1985,13 @@ onclick="event.stopPropagation(); tambahKeranjang('Paku beton 7 cm','Rp 2.000/Bi
 </div>
 </div>
 
-<!-- FLOATING CART -->
 <button
-class="btn btn-success cart-floating"
+class="btn cart-floating"
 data-bs-toggle="modal"
 data-bs-target="#keranjangModal"
 >
-
-🛒
-
+  <i class="bi bi-cart3"></i>
+  <span id="cartCount">0</span>
 </button>
 
 <!-- MODAL DETAIL -->
@@ -1772,7 +2026,7 @@ width="300">
 <a
 id="btnWA"
 target="_blank"
-class="btn btn-success">
+class="btn-detail-wa">
 
 Pesan Sekarang
 
@@ -1785,55 +2039,65 @@ Pesan Sekarang
 </div>
 
 <!-- MODAL KERANJANG -->
+<!-- MODAL KERANJANG -->
 <div class="modal fade" id="keranjangModal">
 
-<div class="modal-dialog modal-sm">
+  <div class="modal-dialog modal-dialog-scrollable">
 
-<div class="modal-content">
+    <div class="modal-content">
 
-<div class="modal-header border-0">
+      <div class="modal-header border-0">
+        <h5 class="modal-title">Keranjang</h5>
 
-<h5 class="modal-title">
-Keranjang
-</h5>
+        <button
+        class="btn-close"
+        data-bs-dismiss="modal">
+        </button>
+      </div>
 
-<button
-class="btn-close"
-data-bs-dismiss="modal">
-</button>
+      <div class="modal-body">
 
-</div>
+        <div id="isiKeranjang"></div>
 
-<div class="modal-body">
+        <hr>
 
-<div id="isiKeranjang">
+        <h6>Data Pemesan</h6>
 
-<p class="text-center">
-Keranjang kosong
-</p>
+        <input
+        type="text"
+        id="namaPemesan"
+        class="form-control mb-2"
+        placeholder="Nama lengkap">
 
-</div>
+        <input
+        type="text"
+        id="nomorPemesan"
+        class="form-control mb-2"
+        placeholder="Nomor WhatsApp">
+<textarea
+id="alamatPemesan"
+class="form-control mb-3"
+rows="3"
+placeholder="Alamat lengkap"></textarea>
 
-<hr>
+        <button
+        onclick="checkoutWA()"
+        class="btn btn-success w-100">
+        Checkout via WhatsApp
+        </button>
 
-<a
-id="pesanWAKeranjang"
-target="_blank"
-class="btn btn-success w-100">
+      </div>
 
-Pesan via WhatsApp
+    </div>
 
-</a>
+  </div>
 
-</div>
-
-</div>
-</div>
 </div>
 
 <!-- FOOTER -->
 <footer>
-© 2025 Hanan Jaya
+  <div>TB Hanan Jaya • Sleman, Yogyakarta</div>
+  <small>© 2025 Hanan Jaya. Semua Hak Dilindungi.</small>
 </footer>
 
 <script>
@@ -1905,76 +2169,186 @@ document.getElementById("searchInput");
 
 input.addEventListener("keyup", function(){
 
-  let filter =
-  input.value.toLowerCase();
+  let filter = input.value.toLowerCase();
+  let found = false;
 
   document
   .querySelectorAll(".produk-card")
   .forEach(item => {
 
-    item.style.display =
-    item.innerText
-    .toLowerCase()
-    .includes(filter)
-    ? ""
-    : "none";
+    if(item.innerText.toLowerCase().includes(filter)){
+      item.style.display = "";
+      found = true;
+    } else {
+      item.style.display = "none";
+    }
 
   });
+
+  document.getElementById("noResult").classList.toggle("d-none", found);
 
 });
 
 /* KERANJANG */
 let keranjang = [];
 
-function tambahKeranjang(nama, harga){
+function tambahKeranjang(nama,harga){
 
-  keranjang.push({
-    nama:nama,
-    harga:harga
-  });
+  let existing =
+  keranjang.find(item => item.nama === nama);
+
+  if(existing){
+    existing.qty += 1;
+  } else {
+    keranjang.push({
+      nama:nama,
+      harga:harga,
+      qty:1
+    });
+  }
 
   renderKeranjang();
+}
 
+function tambahQty(index){
+  keranjang[index].qty += 1;
+  renderKeranjang();
+}
+
+function kurangQty(index){
+
+  if(keranjang[index].qty > 1){
+    keranjang[index].qty -= 1;
+  } else {
+    keranjang.splice(index,1);
+  }
+
+  renderKeranjang();
+}
+
+function hapusItem(index){
+  keranjang.splice(index,1);
+  renderKeranjang();
 }
 
 function renderKeranjang(){
 
   let html = "";
 
-  let pesan = "Halo saya ingin memesan:%0A";
-
   if(keranjang.length < 1){
 
     html = `
     <p class="text-center">
-    Keranjang kosong
+      Keranjang kosong
     </p>
     `;
 
+  } else {
+
+    keranjang.forEach((item,index)=>{
+
+      html += `
+      <div class="cart-item">
+
+        <h6>${item.nama}</h6>
+        <small>${item.harga}</small>
+
+        <div class="qty-box">
+
+          <button
+          class="qty-btn"
+          onclick="kurangQty(${index})">
+          -
+          </button>
+
+          <span class="qty-number">
+          ${item.qty}
+          </span>
+
+          <button
+          class="qty-btn"
+          onclick="tambahQty(${index})">
+          +
+          </button>
+
+          <button
+          class="remove-btn"
+          onclick="hapusItem(${index})">
+          🗑
+          </button>
+
+        </div>
+
+      </div>
+      `;
+    });
+
   }
-
-  keranjang.forEach((item,index)=>{
-
-    html += `
-    <div class="mb-3">
-
-      <h6>${item.nama}</h6>
-
-      <small>${item.harga}</small>
-
-    </div>
-    `;
-
-    pesan += `- ${item.nama} (${item.harga})%0A`;
-
-  });
 
   document.getElementById("isiKeranjang").innerHTML = html;
 
-  document.getElementById("pesanWAKeranjang").href =
-  "https://wa.me/6285842728105?text=" + pesan;
+  document.getElementById("cartCount").innerText =
+  keranjang.reduce((total,item)=> total + item.qty,0);
 
 }
+
+function checkoutWA(){
+
+  let nama =
+  document.getElementById("namaPemesan").value;
+
+  let nomor =
+  document.getElementById("nomorPemesan").value;
+
+  let alamat =
+  document.getElementById("alamatPemesan").value;
+
+  if(keranjang.length < 1){
+    alert("Keranjang masih kosong");
+    return;
+  }
+
+  if(!nama || !nomor || !alamat){
+    alert("Lengkapi data pemesan dulu");
+    return;
+  }
+
+  let total = 0;
+
+  let pesan = "Halo, saya ingin memesan:\n\n";
+  pesan += "DETAIL PESANAN:\n";
+
+  keranjang.forEach(item=>{
+
+    let hargaAngka =
+    parseInt(item.harga.replace(/[^\d]/g,""));
+
+    let subtotal = hargaAngka * item.qty;
+
+    total += subtotal;
+
+    pesan +=
+    `• ${item.nama} x${item.qty} (${item.harga})\n`;
+
+  });
+
+  pesan += "\n";
+  pesan += "DATA PEMESAN:\n";
+  pesan += "Nama: " + nama + "\n";
+  pesan += "No HP: " + nomor + "\n";
+  pesan += "Alamat: " + alamat + "\n\n";
+
+  pesan += "TOTAL PEMBAYARAN:\n";
+  pesan += "Rp " + total.toLocaleString("id-ID");
+
+  let url =
+  "https://wa.me/6285842728105?text=" +
+  encodeURIComponent(pesan);
+
+  window.open(url,"_blank");
+
+}
+
 
 </script>
 

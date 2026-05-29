@@ -10,8 +10,10 @@
 <!-- BOOTSTRAP -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<!-- PRODUCT SANS -->
-<link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <!-- FONT AWESOME -->
 <link rel="stylesheet"
@@ -21,31 +23,37 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
 
 /* BODY */
 body{
-  background-image: linear-gradient(
-    to bottom,
-    #0e0e0e 0%,
-    #1f1f1f 20%,
-    #303030 40%,
-    #6d1d4b 70%,
-    #b58891 100%
-  );
-
+  background:#f5f5f5;
   min-height:100vh;
-  font-family:'Product Sans', sans-serif;
-  color:white;
-
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+  font-family:'Poppins', sans-serif;
+  color:#1f1f1f;
+  
 }
+
 
 /* NAVBAR */
 /* =========================
    NAVBAR
 ========================= */
 .navbar{
-  background:rgba(0,0,0,0.45)!important;
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid rgba(255,255,255,0.1);
+  background:
+    linear-gradient(
+      rgba(60, 8, 15, 0.92),
+      rgba(92, 12, 22, 0.92)
+    ),
+    url('../assets/header bg.png');
+  background-size:cover;
+  background-position:center;
+  padding:16px 0;
+}
+.navbar-brand{
+  padding:0;
+}
+
+.navbar-brand img{
+  height:58px;
+  width:auto;
+  object-fit:contain;
 }
 
 /* =========================
@@ -53,62 +61,53 @@ body{
 ========================= */
 .hero{
   text-align:center;
-  padding:80px 20px 50px;
+  padding:70px 20px 50px;
 }
 
 .hero h1{
-  font-size:3rem;
-  font-weight:bold;
+  font-size:52px;
+  font-weight:700;
+  color:#1f1f1f;
 }
 
 .hero p{
-  color:#dddddd;
-  margin-top:10px;
+  color:#666;
   font-size:18px;
-  line-height:1.7;
 }
 
 /* =========================
    CARD
 ========================= */
 .admin-card{
-  background:rgba(255,255,255,0.08);
-  border:1px solid rgba(255,255,255,0.15);
-  border-radius:25px;
-  backdrop-filter:blur(15px);
+  background:white;
+  border-radius:24px;
   padding:40px 30px;
+  border:1px solid #ececec;
+  box-shadow:0 10px 24px rgba(0,0,0,0.06);
   transition:0.3s;
-  box-shadow:0 10px 30px rgba(0,0,0,0.3);
-  height:100%;
 }
 
 .admin-card:hover{
-  transform:translateY(-8px);
-  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+  transform:translateY(-6px);
 }
 
 /* =========================
    ICON
 ========================= */
 .admin-icon{
-  width:90px;
-  height:90px;
+  width:85px;
+  height:85px;
 
   display:flex;
   align-items:center;
   justify-content:center;
 
-  margin:auto;
+  margin:0 auto 25px;
 
-  border-radius:20px;
-
-  background:rgba(255,255,255,0.08);
-
-  font-size:40px;
-
-  color:#25D366;
-
-  margin-bottom:25px;
+  background:rgba(139,30,45,0.08);
+  border-radius:22px;
+  font-size:34px;
+  color:#8B1E2D;
 }
 
 /* =========================
@@ -124,70 +123,103 @@ body{
    TEXT
 ========================= */
 .admin-card p{
-  color:#d9d9d9;
+  color:#666;
   line-height:1.7;
   font-size:1rem;
+  max-width:420px;
+  margin:0 auto;
 }
 
 /* =========================
    BUTTON
 ========================= */
 .btn-custom{
-  background:#25D366;
+  background:linear-gradient(135deg,#8B1E2D,#65111D);
   border:none;
   color:white;
-  border-radius:12px;
-  padding:12px 24px;
-  font-weight:bold;
-  transition:0.3s;
+  border-radius:14px;
+  padding:12px 26px;
+  font-weight:600;
+  box-shadow:0 6px 14px rgba(139,30,45,0.2);
 }
 
 .btn-custom:hover{
-  background:#1ebe5d;
+  background:linear-gradient(135deg,#9f2334,#6f1623);
   color:white;
-  transform:scale(1.03);
 }
 
 /* =========================
    LOGOUT BUTTON
 ========================= */
 .btn-logout{
-  border-radius:12px;
-  padding:10px 18px;
+  background:transparent;
+  border:2px solid rgba(255,255,255,0.5);
+  color:white;
+  border-radius:14px;
+  padding:10px 20px;
+  font-weight:600;
+}
+
+.btn-logout:hover{
+  background:white;
+  color:#8B1E2D;
 }
 
 /* =========================
    STATS
 ========================= */
 .stats-box{
-  background:rgba(255,255,255,0.08);
-  border-radius:20px;
-  padding:25px;
-  text-align:center;
-  backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,0.1);
-  height:100%;
+  background:white;
+  border-radius:24px;
+  padding:38px 20px;
+  min-height:180px;
+
+  border:1px solid #ececec;
+  box-shadow:0 10px 24px rgba(0,0,0,0.06);
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  transition:0.3s;
+}
+
+.stats-box:hover{
+  transform:translateY(-6px);
 }
 
 .stats-box h2{
-  font-size:40px;
-  font-weight:bold;
+  font-size:54px;
+  color:#8B1E2D;
+  font-weight:800;
+  margin-bottom:10px;
 }
 
 .stats-box p{
-  color:#dddddd;
-  margin-top:10px;
+  color:#666;
+  font-size:18px;
+  font-weight:500;
+  margin:0;
 }
 
 /* =========================
    FOOTER
 ========================= */
 footer{
-  background:rgba(0,0,0,0.5);
+  background:
+    linear-gradient(
+      rgba(38, 10, 14, 0.95),
+      rgba(72, 15, 24, 0.95)
+    ),
+    url('../assets/header bg.png');
+
+  background-size:cover;
+  background-position:center;
+  color:white;
   text-align:center;
-  padding:15px;
+  padding:24px;
   margin-top:60px;
-  color:#dddddd;
 }
 
 /* =========================
@@ -225,9 +257,9 @@ footer{
 @media (max-width:768px){
 
   /* Hero */
-  .hero{
-    padding:70px 15px 40px;
-  }
+ .hero{
+  padding:50px 20px 35px;
+}
 
   .hero h1{
     font-size:28px;
@@ -262,11 +294,16 @@ footer{
   }
 
   /* Button */
-  .btn-custom{
-    width:100%;
-    padding:10px;
-    font-size:0.95rem;
-  }
+.btn-custom{
+  background:linear-gradient(135deg,#8B1E2D,#65111D);
+  border:none;
+  color:white;
+  border-radius:16px;
+  padding:14px 32px;
+  font-weight:600;
+  font-size:16px;
+  box-shadow:0 8px 18px rgba(139,30,45,0.22);
+}
 
   .btn-logout{
     width:100%;
@@ -336,6 +373,34 @@ footer{
 
 </head>
 
+<script>
+(function (m, a, z, e) {
+  var s, t, u, v;
+  try {
+    t = m.sessionStorage.getItem('maze-us');
+  } catch (err) {}
+
+  if (!t) {
+    t = new Date().getTime();
+    try {
+      m.sessionStorage.setItem('maze-us', t);
+    } catch (err) {}
+  }
+
+  u = document.currentScript || (function () {
+    var w = document.getElementsByTagName('script');
+    return w[w.length - 1];
+  })();
+  v = u && u.nonce;
+
+  s = a.createElement('script');
+  s.src = z + '?apiKey=' + e;
+  s.async = true;
+  if (v) s.setAttribute('nonce', v);
+  a.getElementsByTagName('head')[0].appendChild(s);
+  m.mazeUniversalSnippetApiKey = e;
+})(window, document, 'https://snippet.maze.co/maze-universal-loader.js', '80c0675a-c699-44b8-ad1d-8acc244f37fe');
+</script>
 <body>
 
 <!-- NAVBAR -->
@@ -343,9 +408,8 @@ footer{
 
 <div class="container">
 
-<a class="navbar-brand fw-bold" href="#">
-<i class="fa-solid fa-building"></i>
-Hanan Jaya
+<a class="navbar-brand" href="../index.html">
+  <img src="../assets/logo hanan jaya.png" alt="Hanan Jaya">
 </a>
 
 <div class="ms-auto">
@@ -434,7 +498,7 @@ Kelola produk dan stock barang toko bangunan secara modern dan efisien
 <div class="row g-4 justify-content-center">
 
 <!-- STOCK -->
-<div class="col-lg-5">
+<div class="col-md-6">
 
 <div class="admin-card text-center">
 
@@ -467,7 +531,7 @@ Lihat Stock
 </div>
 
 <!-- TAMBAH PRODUK -->
-<div class="col-lg-5">
+<div class="col-md-6">
 
 <div class="admin-card text-center">
 
@@ -505,9 +569,8 @@ Tambah Produk
 
 <!-- FOOTER -->
 <footer>
-
-© 2025 Hanan Jaya - Admin Dashboard
-
+  <div>TB Hanan Jaya • Sleman, Yogyakarta</div>
+  <small>© 2025 Hanan Jaya. Semua Hak Dilindungi.</small>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>

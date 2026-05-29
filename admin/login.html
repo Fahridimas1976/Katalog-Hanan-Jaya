@@ -20,27 +20,45 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
 
 /* BODY */
 body{
-  background-image: linear-gradient(
-    to bottom,
-    #1f1f1f 0%,
-    #2a2a2a 15%,
-    #3a2f38 30%,
-    #5a3950 50%,
-    #7a5066 70%,
-    #9b7487 85%,
-    #b58891 100%
-  );
-
-  min-height:100vh;
-  color:white;
+  background:#efefef;
   font-family:'Product Sans', sans-serif;
-
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-size:cover;
-
+  min-height:100vh;
   display:flex;
   flex-direction:column;
+  margin:0;
+}
+.topbar{
+  background:
+    linear-gradient(rgba(90,0,0,0.75), rgba(90,0,0,0.75)),
+    url('../assets/header bg.png');
+  background-size:cover;
+  background-position:center;
+  padding:18px 0;
+}
+
+.topbar-content{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.admin-logo{
+  height:50px;
+}
+
+.back-btn{
+  border:2px solid rgba(255,255,255,0.5);
+  color:white;
+  padding:10px 18px;
+  border-radius:14px;
+  font-weight:600;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.back-btn:hover{
+  background:rgba(255,255,255,0.12);
+  color:white;
 }
 
 /* =========================
@@ -48,89 +66,85 @@ body{
 ========================= */
 .login-container{
   flex:1;
-
   display:flex;
   justify-content:center;
   align-items:center;
-
-  padding:40px 20px;
+  padding:60px 20px;
 }
 
 /* =========================
    LOGIN BOX
 ========================= */
 .login-box{
-  background:rgba(255,255,255,0.08);
-  border:1px solid rgba(255,255,255,0.15);
-  border-radius:20px;
-  backdrop-filter:blur(10px);
-
-  padding:40px;
+  background:white;
+  border:none;
+  border-radius:28px;
+  padding:45px;
   width:100%;
-  max-width:450px;
-
-  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  max-width:500px;
+  box-shadow:0 10px 35px rgba(0,0,0,0.08);
+}
+.login-box h1{
+  font-size:3rem;
+  font-weight:700;
+  color:#1e1e1e;
+  margin-bottom:12px;
 }
 
-/* =========================
-   TITLE
-========================= */
-.login-box h2{
-  font-weight:bold;
-  margin-bottom:10px;
+.login-subtitle{
+  text-align:center;
+  color:#666;
+  margin-bottom:30px;
+  font-size:1rem;
+  font-weight:400;
 }
 
-.login-box p{
-  color:#dddddd;
-  margin-bottom:25px;
-}
+
 
 /* =========================
    INPUT
 ========================= */
 .form-control{
-  background:rgba(255,255,255,0.1);
-  border:none;
-  color:white;
-  padding:12px;
-  border-radius:10px;
+  background:#f8f8f8;
+  border:1px solid #ddd;
+  color:#333;
+  padding:14px;
+  border-radius:14px;
 }
 
 .form-control:focus{
-  background:rgba(255,255,255,0.15);
-  color:white;
-  box-shadow:none;
-  border:1px solid rgba(255,255,255,0.2);
+  background:white;
+  border:1px solid #9b1128;
+  box-shadow:0 0 0 4px rgba(155,17,40,0.08);
+  color:#333;
 }
 
 .form-control::placeholder{
-  color:#d9d9d9;
+  color:#999;
 }
 
-/* =========================
-   LABEL
-========================= */
 .form-label{
-  color:#f1f1f1;
-  margin-bottom:8px;
+  color:#222;
+  font-weight:600;
 }
 
 /* =========================
    BUTTON
 ========================= */
 .btn-login{
-  background:#25D366;
+  background:linear-gradient(135deg,#7a0d1d,#a3122b);
   border:none;
   color:white;
   width:100%;
-  padding:12px;
-  border-radius:10px;
-  transition:0.3s;
-  font-weight:bold;
+  padding:14px;
+  border-radius:14px;
+  font-weight:700;
+  box-shadow:0 8px 20px rgba(122,13,29,0.25);
 }
 
 .btn-login:hover{
-  background:#1ebe5d;
+  transform:translateY(-2px);
+  background:linear-gradient(135deg,#6a0b19,#8f1025);
 }
 
 /* =========================
@@ -150,11 +164,16 @@ a:hover{
    FOOTER
 ========================= */
 footer{
-  background:rgba(0,0,0,0.5);
+  background:
+    linear-gradient(rgba(90,0,0,0.78), rgba(90,0,0,0.78)),
+    url('../assets/header bg.png');
+  background-size:cover;
+  background-position:center;
   text-align:center;
-  padding:15px;
-  margin-top:50px;
+  padding:20px;
+  color:white;
   font-size:0.95rem;
+  margin-top:0;
 }
 
 /* =========================
@@ -209,11 +228,6 @@ footer{
     font-size:0.95rem;
   }
 
-  footer{
-    font-size:0.85rem;
-    padding:12px;
-  }
-
 }
 
 /* =========================
@@ -247,19 +261,60 @@ footer{
 
 </head>
 
+<script>
+(function (m, a, z, e) {
+  var s, t, u, v;
+  try {
+    t = m.sessionStorage.getItem('maze-us');
+  } catch (err) {}
+
+  if (!t) {
+    t = new Date().getTime();
+    try {
+      m.sessionStorage.setItem('maze-us', t);
+    } catch (err) {}
+  }
+
+  u = document.currentScript || (function () {
+    var w = document.getElementsByTagName('script');
+    return w[w.length - 1];
+  })();
+  v = u && u.nonce;
+
+  s = a.createElement('script');
+  s.src = z + '?apiKey=' + e;
+  s.async = true;
+  if (v) s.setAttribute('nonce', v);
+  a.getElementsByTagName('head')[0].appendChild(s);
+  m.mazeUniversalSnippetApiKey = e;
+})(window, document, 'https://snippet.maze.co/maze-universal-loader.js', '80c0675a-c699-44b8-ad1d-8acc244f37fe');
+</script>
 <body>
+  <header class="topbar">
+  <div class="container topbar-content">
+
+    <img
+      src="../assets/logo hanan jaya.png"
+      alt="Hanan Jaya"
+      class="admin-logo"
+    >
+
+    <a href="../index.html" class="back-btn">
+      <i class="fa-solid fa-house"></i> Kembali ke Toko
+    </a>
+
+  </div>
+</header>
 
 <!-- LOGIN -->
-<div
-class="container d-flex justify-content-center align-items-center"
-style="min-height:100vh;"
->
+<div class="login-container">
 
 <div class="login-box">
 
-<h1 class="text-center mb-4">
-Admin Login
-</h1>
+<h1 class="text-center">Admin Login</h1>
+<p class="login-subtitle">
+  Masuk untuk mengelola katalog produk Hanan Jaya
+</p>
 
 <form id="loginForm">
 
@@ -353,7 +408,8 @@ Sign In
 
 <!-- FOOTER -->
 <footer>
-© 2025 Hanan Jaya
+  TB Hanan Jaya • Sleman, Yogyakarta <br>
+  © 2025 Hanan Jaya. Semua Hak Dilindungi.
 </footer>
 
 <!-- SCRIPT -->
